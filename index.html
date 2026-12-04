@@ -1,956 +1,120 @@
 <!doctype html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UniTails — Student-powered pet care</title>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap');
-:root{--ink:#203746;--sage:#dff7f2;--green:#167d83;--cream:#fffdf7;--peach:#ffe3b9}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',Arial,sans-serif}a{text-decoration:none;color:inherit}
-header{display:flex;align-items:center;justify-content:space-between;padding:22px 7%;background:#ffffff;position:sticky;top:0;z-index:2;border-bottom:1px solid #e7e9df}
-.logo{font-size:27px;font-weight:700;letter-spacing:-1px;display:inline-flex;align-items:center;gap:9px}.logo svg{width:138px;height:112px;fill:#167d83;flex-shrink:0;display:block}.logo .paw-word{fill:white;font-family:Arial,sans-serif;font-size:20px;font-weight:800;letter-spacing:-.7px}.logo span{color:#ff8d65}nav{display:flex;gap:24px;font-size:14px}button,.btn{border:0;border-radius:100px;background:var(--green);color:white;padding:15px 24px;font:600 14px 'DM Sans',Arial;cursor:pointer;display:inline-block}button:hover,.btn:hover{filter:brightness(1.1)}.outline{background:transparent;color:var(--green);border:1px solid var(--green)}
-.hero{padding:86px 7% 70px;display:grid;grid-template-columns:1.1fr .9fr;gap:5%;align-items:center;background:linear-gradient(125deg,#fff7df 0%,#fff4ed 43%,#d7f5f2 100%)}
-.kicker{letter-spacing:2px;font-size:12px;font-weight:700;color:#167d83;text-transform:uppercase}h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:500;line-height:1.12}h1{font-size:clamp(42px,5.4vw,78px);margin:22px 0}h2{font-size:clamp(32px,3.4vw,48px);margin:12px 0 22px}p{line-height:1.7;color:#526675}.hero p{font-size:18px;max-width:540px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.hero-art{border-radius:200px 200px 24px 24px;min-height:440px;background:linear-gradient(145deg,#ffe1a6 0%,#ffc5a6 48%,#a8e7de 100%);display:grid;place-items:center;position:relative;overflow:hidden}.hero-art .pet{display:flex;align-items:end;justify-content:center;gap:4px;filter:drop-shadow(0 18px 12px #456c5050)}.hero-art .pet span:nth-child(1){font-size:125px}.hero-art .pet span:nth-child(2){font-size:95px}.hero-art .pet span:nth-child(3){font-size:78px}.hero-art .pet span:nth-child(4){font-size:62px}.bubble{position:absolute;background:#ffffff;padding:13px 20px;border-radius:20px;box-shadow:0 10px 30px #23442b20;font-size:14px;font-weight:700}.b1{left:3%;bottom:17%}.b2{right:2%;top:23%}
-section{padding:76px 7%}.center{text-align:center;max-width:680px;margin:0 auto 38px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.tile{background:white;padding:30px;border:1px solid #e6e8df;border-radius:22px}.tile .emoji{font-size:39px}.tile h3{margin:16px 0 8px}.tile p{margin:0}.soft{background:#e4f8f3}.split{display:grid;grid-template-columns:1fr 1fr;gap:22px}.panel{padding:38px;border-radius:25px;background:white}.panel:nth-child(2){background:#fff0d5}.steps{padding-left:20px;line-height:2.3}.trust{background:#147d84;color:white;text-align:center}.trust p{color:#e8ffff;max-width:750px;margin:auto}
-footer{padding:36px 7%;background:#153f53;color:#dce9df;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:13px}
-dialog{border:0;border-radius:24px;max-width:540px;width:calc(100% - 28px);padding:30px;box-shadow:0 30px 100px #10251d70}dialog::backdrop{background:#13281e9c}
-label{display:block;font-size:13px;font-weight:700;margin:16px 0 6px}input,select,textarea{width:100%;border:1px solid #cad5cb;border-radius:10px;padding:12px;font:inherit;background:#fff}textarea{min-height:85px}form button{margin-top:20px}.close{float:right;background:#d9f4ee;color:#175b65;padding:8px 12px}.notice{font-size:12px;background:#e4f8f3;padding:12px;border-radius:10px;margin-top:16px}.success{display:none;background:#e5eee3;padding:18px;border-radius:14px;margin-top:16px}
-@media(max-width:800px){nav{display:none}.hero{grid-template-columns:1fr;padding-top:52px}.hero-art{min-height:300px}.grid,.split{grid-template-columns:1fr}section{padding:56px 6%}.hero-art .pet span:nth-child(1){font-size:83px}.hero-art .pet span:nth-child(2){font-size:68px}.hero-art .pet span:nth-child(3){font-size:55px}.hero-art .pet span:nth-child(4){font-size:45px}}
-
-/* Bright, approachable brand palette */
-.hero-art{box-shadow:0 22px 50px #df9c6a35}
-.tile{border-color:#e7eeec;box-shadow:0 8px 25px #1a6d7910;transition:transform .2s ease,box-shadow .2s ease}
-.tile:hover{transform:translateY(-4px);box-shadow:0 16px 35px #1a6d7920}
-.tile:nth-child(1){background:#fff0d8}.tile:nth-child(2){background:#e4f7f4}.tile:nth-child(3){background:#ffe9e6}
-.tile:nth-child(4){background:#FF806B}.tile:nth-child(5){background:#f4edcf}.tile:nth-child(6){background:#e6f5dc}
-.panel:first-child{background:#e1f7f4}.panel:nth-child(2){background:#fff0d8}
-button,.btn{transition:transform .15s ease,filter .15s ease}button:hover,.btn:hover{transform:translateY(-1px)}
-.bubble{border:1px solid #ffffffa8}
-
-
-/* PDF-inspired UniTails visual system */
-:root{--pink:#FF806B;--ink:#20382E;--paper:#fff;--yellow:#ffd84d;--lime:#E6EDB9;--lilac:#FF806B;--turquoise:#00b8c4}
-body{background:#fff;color:#20382E}header{background:#fff;box-shadow:none;border:0;padding:8px 4%}nav{font-size:13px;gap:20px}nav a{font-weight:700}
-.logo svg{width:72px;height:68px;fill:#FF806B}.logo .paw-word{font-size:19px;fill:#fff}
-.hero{background:#FF806B;border-radius:32px;margin:12px 3% 0;padding:42px 4%;grid-template-columns:1.15fr .85fr;gap:5%;min-height:460px}
-.hero h1{font-family:'DM Sans',Arial,sans-serif;font-size:clamp(42px,5.3vw,78px);line-height:1.04;letter-spacing:-.065em;font-weight:800;color:#20382E}
-.hero p{font-size:16px;color:#20382E}.hero .kicker{background:#fff;border:2px solid #20382E;color:#20382E;border-radius:40px;padding:9px 15px;letter-spacing:0;font-weight:700}
-.hero-art{background:#fff;border:2px solid #20382E;border-radius:34px;min-height:350px;box-shadow:none;overflow:hidden;display:block}.hero-photo{width:100%;height:100%;min-height:350px;object-fit:cover;object-position:center}
-.actions button,.btn-pink{border:2px solid #20382E;background:#20382E;color:#fff}.actions .btn-white{background:#fff;color:#20382E}
-section{padding:64px 4%}.center{max-width:860px}.center h2{font-size:clamp(32px,4.1vw,55px)}h2,h3{font-family:'DM Sans',Arial,sans-serif;font-weight:800;letter-spacing:-.055em}
-.grid{gap:18px}.tile{border:2px solid #20382E;box-shadow:none;border-radius:22px;background:#fff}.grid .tile:first-child{background:#FF806B}.grid .tile:nth-child(2){background:#fff}.grid .tile:nth-child(3){background:#20382E!important;color:#fff}.grid .tile:nth-child(3) p{color:#eee}
-.soft{background:#fff}.panel{border:2px solid #20382E;border-radius:26px;background:#20382E;color:#fff}.panel p,.panel li{color:#f1f1f1}.panel:nth-child(2){background:#fff;color:#20382E}.panel:nth-child(2) p,.panel:nth-child(2) li{color:#303030}
-.panel .kicker{color:#FF806B}.panel button{background:#FF806B;color:#20382E;border:1px solid #20382E}.pet-photo-strip{margin:25px 0 30px;border:2px solid #20382E;border-radius:26px;overflow:hidden;background:#f7f7f7;height:220px;display:flex;align-items:center;justify-content:center}.pet-photo-strip img{width:100%;height:100%;object-fit:cover;object-position:center}
-.trust{background:#FF806B;color:#20382E;border-radius:30px;margin:10px 3%;text-align:left}.trust p{color:#20382E}.trust-list>div{background:#fff;color:#20382E;border:2px solid #20382E}.trust-list span{color:#444}
-footer{background:#FF806B;color:#20382E;margin:0 3% 20px;border-radius:26px}.notice{background:#fff2cc}
-@media(max-width:800px){.hero{grid-template-columns:1fr;padding:28px 5%}.hero-art,.hero-photo{min-height:260px}.grid,.split{grid-template-columns:1fr}.pet-photo-strip{height:145px}header{flex-wrap:wrap}nav{display:flex;order:3;width:100%;overflow:auto;white-space:nowrap}}
-
-/* UniTails UI refinement — strict pink, black, white palette */
-:root{--pink:#FF806B;--ink:#20382E;--paper:#fff;--yellow:#FF806B;--lime:#FF806B;--lilac:#FF806B;--turquoise:#FF806B;--green:#FF806B;--sage:#fff;--cream:#fff;--peach:#fff}
-html{scroll-behavior:smooth;scroll-padding-top:100px}
-body{background:#fff;color:#20382E;font-family:'DM Sans',Arial,sans-serif}
-header{padding:8px clamp(18px,4vw,64px);border-bottom:1px solid #ececec;gap:20px}
-.logo svg{width:72px;height:68px;fill:#FF806B}.logo .paw-word{fill:#fff}
-nav{display:flex;align-items:center;gap:clamp(10px,1.5vw,24px);margin-left:auto}nav a{font-size:13px;font-weight:700;white-space:nowrap}nav a:hover{color:#365C48}
-button,.btn{background:#20382E;color:#fff;border:2px solid #20382E;font-weight:700;min-height:44px;transition:transform .15s,background .15s,color .15s}
-button:hover,.btn:hover{filter:none;transform:translateY(-1px);background:#FF806B;color:#20382E}
-button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #FF806B;outline-offset:3px}
-.menu-toggle{display:none;background:#fff;color:#20382E;border:2px solid #20382E;padding:8px 14px}
-h1,h2,h3{font-family:'DM Sans',Arial,sans-serif;letter-spacing:-.045em;color:inherit}
-h1{line-height:1.05}h2{line-height:1.13}p{color:#333;line-height:1.65}
-.hero{background:#FF806B;margin:16px 3% 0;border-radius:30px;padding:clamp(30px,5vw,70px);gap:30px;align-items:center}
-.hero h1{color:#20382E;max-width:660px}.hero p{color:#151515}.hero .kicker{background:#fff;border:2px solid #20382E;color:#20382E}
-.hero-art{background:#fff;border:2px solid #20382E;box-shadow:none;border-radius:30px;min-height:340px}
-.bubble,.b1,.b2{background:#fff;color:#20382E;border:2px solid #20382E}
-.actions{gap:12px;align-items:center}.actions button{padding:13px 22px;max-width:100%;white-space:normal;text-align:center}
-.actions .btn-white,.outline{background:#fff;color:#20382E;border:2px solid #20382E}
-.actions .btn-white:hover,.outline:hover{background:#20382E;color:#fff}
-section{padding:clamp(52px,6vw,85px) clamp(20px,6vw,96px)}
-.center{max-width:780px;margin:0 auto 34px}.kicker{color:#365C48;font-weight:800}
-.grid{gap:18px}.tile,.grid .tile:first-child,.grid .tile:nth-child(2),.grid .tile:nth-child(3){background:#fff!important;color:#20382E;border:2px solid #20382E;border-radius:20px;box-shadow:none;padding:28px}
-.grid .tile:first-child{background:#FF806B!important}.grid .tile:nth-child(3){background:#20382E!important;color:#fff}.grid .tile:nth-child(3) p{color:#fff}
-.tile:hover{box-shadow:5px 5px 0 #FF806B}.tile .emoji{filter:grayscale(1);font-size:30px}
-.soft{background:#fff}.split{gap:20px;align-items:stretch}.panel,.panel:first-child,.panel:nth-child(2){background:#fff;color:#20382E;border:2px solid #20382E;border-radius:24px;padding:clamp(24px,3vw,42px)}
-.panel:first-child{background:#20382E;color:#fff}.panel:first-child p,.panel:first-child li{color:#f5f5f5}.panel:first-child .kicker{color:#FF806B}
-.panel:nth-child(2) p,.panel:nth-child(2) li{color:#333}.panel button{background:#FF806B;color:#20382E;border:2px solid #FF806B}.panel button:hover{background:#fff;border-color:#20382E}
-.steps{padding-left:20px;line-height:1.7}.steps li{padding:5px 0}
-.pet-photo-strip{border:2px solid #20382E;border-radius:24px;background:#fff;overflow:hidden}
-.trust{background:#FF806B;color:#20382E;margin:0 3%;border-radius:26px;text-align:left}.trust p{color:#20382E}
-.trust-list{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.trust-list>div{background:#fff;border:2px solid #20382E;color:#20382E;border-radius:16px;padding:22px}.trust-list span{color:#333}
-details.tile{margin-bottom:12px;padding:20px 24px!important;background:#fff!important;color:#20382E!important;box-shadow:none}
-details.tile[open]{border-color:#FF806B}details.tile p{color:#333!important}summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}summary::after{content:'+';font-size:25px;font-weight:700;color:#FF806B}details[open] summary::after{content:'−'}
-.bottom-cta{background:#20382E!important;color:#fff;margin:0 3% 40px;border-radius:26px}.bottom-cta p{color:#fff}.bottom-cta .kicker{color:#FF806B}.bottom-cta button{background:#FF806B;color:#20382E;border-color:#FF806B}.bottom-cta .btn-white{background:#fff;color:#20382E;border-color:#fff}
-footer{background:#FF806B;color:#20382E;border:0;margin:0 3% 20px;border-radius:22px;padding:30px 4%}footer a{color:#20382E}
-dialog{border:2px solid #20382E;border-radius:24px;background:#fff;color:#20382E;max-height:90vh;overflow:auto}dialog::backdrop{background:#000a}
-input,textarea,select{background:#fff;border:2px solid #b8b8b8;color:#20382E}input:focus,textarea:focus{border-color:#FF806B}.notice,.success{background:#DFE8D9;color:#20382E;border-left:4px solid #FF806B}.close{background:#fff;color:#20382E;border:2px solid #20382E;padding:7px 12px}
-@media(max-width:950px){header{flex-wrap:wrap}.menu-toggle{display:inline-flex;align-items:center;justify-content:center;margin-left:auto}header>button:not(.menu-toggle){display:none}nav{display:none;width:100%;order:4;flex-direction:column;align-items:stretch;margin:0;padding:12px 0;border-top:1px solid #ddd;gap:0}nav.is-open{display:flex}nav a{padding:14px 8px;border-bottom:1px solid #eee;font-size:15px}}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding:30px 22px;margin:10px 12px 0}.hero h1{font-size:clamp(38px,10vw,56px)}.hero-art{min-height:270px}.grid,.split,.trust-list{grid-template-columns:1fr}.actions{flex-direction:column;align-items:stretch}.actions button{width:100%}section{padding:48px 20px}.trust{padding:38px 22px;margin:0 12px}.bottom-cta{margin:0 12px 24px}footer{margin:0 12px 14px}.panel{padding:24px!important}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button,.btn{transition:none}}
-.pet-sitting-photo{display:block;width:100%;height:210px;object-fit:cover;object-position:center 38%;border-radius:16px;background:#ff914d}.tile:has(.pet-sitting-photo){overflow:hidden}\n.dog-walking-photo{display:block;width:100%;height:210px;object-fit:cover;object-position:center;border-radius:16px}.tile:has(.dog-walking-photo){overflow:hidden}\n/* Fit the longer UniTails wordmark inside the existing paw logo. */
-.paw-word{font-size:15px!important;letter-spacing:-.65px}
-
-/* UniTails cat paw: soft opening and closing motion. */
-.logo svg .toe,.logo svg .main-pad{transform-box:fill-box;transform-origin:center center;animation:catPawFlex 3.6s ease-in-out infinite}
-.logo svg .toe-outer-left{--paw-x:9px;--paw-y:7px;--paw-rot:18deg}
-.logo svg .toe-inner-left{--paw-x:5px;--paw-y:9px;--paw-rot:9deg}
-.logo svg .toe-inner-right{--paw-x:-5px;--paw-y:9px;--paw-rot:-9deg}
-.logo svg .toe-outer-right{--paw-x:-9px;--paw-y:7px;--paw-rot:-18deg}
-@keyframes catPawFlex{0%,16%,82%,100%{transform:translate(0,0) rotate(0) scale(1)}40%,58%{transform:translate(var(--paw-x,0px),var(--paw-y,0px)) rotate(var(--paw-rot,0deg)) scale(.88,1.07)}}
-.logo svg .main-pad{animation-name:catPadFlex}
-@keyframes catPadFlex{0%,16%,82%,100%{transform:scale(1)}40%,58%{transform:scale(1.035,.96)}}
-@media(prefers-reduced-motion:reduce){.logo svg .toe,.logo svg .main-pad{animation:none}}
-
-/* Recolour black paw prints to match the animated UniTails pink logo while preserving white background. */
-#services .pet-photo-strip{background:#FF806B!important}
-#services .pet-photo-strip img{mix-blend-mode:lighten}
-
-/* Match the student panel colours to the pet-owner panel. */
-#how #students{background:#fff!important;color:#20382E!important}
-#how #students h2{color:#20382E!important}
-#how #students p,#how #students li{color:#303030!important}
-#how #students .kicker{color:#FF806B!important}
-
-/* Official UniTails paw-and-tail mark: the slender tail is visually separate from the paw. */
-.logo svg .logo-tail{fill:#FF806B;animation:none}
-
-/* Display the approved logo image at its original proportions. */
-.logo .brand-logo-image{display:block;width:86px;height:76px;object-fit:contain;object-position:center}
-@media(max-width:800px){.logo .brand-logo-image{width:74px;height:68px}}
-
-/* Align the approved logo artwork pink with the site brand colour #FF806B, leaving white unchanged. */
-.logo .brand-logo-image{filter:url(#unitails-logo-pink)}
-
-/* Slightly larger, gently animated approved UniTails logo. */
-.logo .brand-logo-image{width:104px;height:92px;transform-origin:50% 70%;animation:unitailsLogoFloat 3.2s ease-in-out infinite;will-change:transform}
-@keyframes unitailsLogoFloat{0%,100%{transform:translateY(0) rotate(0deg)}45%{transform:translateY(-3px) rotate(-3deg)}70%{transform:translateY(-1px) rotate(1.5deg)}}
-@media(max-width:800px){.logo .brand-logo-image{width:88px;height:80px}}
-@media(prefers-reduced-motion:reduce){.logo .brand-logo-image{animation:none}}
-
-/* Layered UniTails mark: only the four toe pads move; central pad, text and tail stay fixed. */
-.logo .brand-paw-svg{display:block;width:112px;height:94px;overflow:visible;fill:#FF806B}
-.logo .brand-paw-svg .paw-word{fill:#fff;font-family:Arial,sans-serif;font-size:19px;font-weight:800;letter-spacing:-.7px}
-.logo .brand-paw-svg .toe{transform-box:fill-box;transform-origin:center;animation:unitailsToeFlex 2.8s ease-in-out infinite}
-.logo .brand-paw-svg .toe-outer-left{--toe-x:-5px;--toe-y:-3px;--toe-rotate:-10deg}
-.logo .brand-paw-svg .toe-inner-left{--toe-x:-2px;--toe-y:-5px;--toe-rotate:-5deg}
-.logo .brand-paw-svg .toe-inner-right{--toe-x:2px;--toe-y:-5px;--toe-rotate:5deg}
-.logo .brand-paw-svg .toe-outer-right{--toe-x:5px;--toe-y:-3px;--toe-rotate:10deg}
-@keyframes unitailsToeFlex{0%,15%,75%,100%{transform:translate(0,0) rotate(0)}38%,53%{transform:translate(var(--toe-x),var(--toe-y)) rotate(var(--toe-rotate))}}
-@media(max-width:800px){.logo .brand-paw-svg{width:96px;height:82px}}
-@media(prefers-reduced-motion:reduce){.logo .brand-paw-svg .toe{animation:none}}
-
-/* Original GitHub PNG is used in both layers: only its upper toe area gently flexes. */
-.logo .brand-logo-layers{position:relative;display:block;width:112px;height:94px;flex:none}
-.logo .brand-logo-original{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:none}
-.logo .brand-logo-base{-webkit-mask-image:linear-gradient(to bottom,transparent 0%,transparent 28%,#000 46%,#000 100%);mask-image:linear-gradient(to bottom,transparent 0%,transparent 28%,#000 46%,#000 100%)}
-.logo .brand-logo-flex{-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 28%,transparent 46%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 28%,transparent 46%,transparent 100%);transform-origin:50% 32%;animation:unitailsOriginalToeFlex 3s ease-in-out infinite}
-@keyframes unitailsOriginalToeFlex{0%,16%,78%,100%{transform:scaleX(1) translateY(0)}38%,55%{transform:scaleX(1.045) translateY(-1px)}}
-@media(max-width:800px){.logo .brand-logo-layers{width:96px;height:82px}}
-@media(prefers-reduced-motion:reduce){.logo .brand-logo-flex{animation:none}}
-
-/* Student identity accent: minimalist graduation cap above "studies". */
-.studies-cap-wrap{position:relative;display:inline-block;white-space:nowrap}
-.studies-grad-cap{position:absolute;width:.9em;height:.78em;top:-.57em;right:-.36em;overflow:visible;transform-origin:45% 80%;animation:studiesCapTilt 4s ease-in-out infinite;pointer-events:none}
-.studies-grad-cap .cap-board,.studies-grad-cap .cap-crown{fill:#20382E}
-.studies-grad-cap .cap-tassel{fill:none;stroke:#FF806B;stroke-width:3;stroke-linecap:round}
-.studies-grad-cap .cap-tassel-tip{fill:#FF806B}
-@keyframes studiesCapTilt{0%,25%,80%,100%{transform:rotate(-8deg)}45%,60%{transform:rotate(1deg)}}
-@media(max-width:600px){.studies-grad-cap{width:.74em;height:.65em;top:-.5em;right:-.23em}}
-@media(prefers-reduced-motion:reduce){.studies-grad-cap{animation:none}}
-
-/* Hero refinement: cap sits to the right of the word, never across the headline. */
-.hero h1 .studies-cap-wrap{position:relative;display:inline-block;white-space:nowrap;padding-right:.66em}
-.hero h1 .studies-grad-cap{position:absolute;width:.53em;height:.48em;top:.03em;right:.03em;overflow:visible;transform-origin:50% 70%;animation:studiesCapTilt 4s ease-in-out infinite}
-.hero h1 .studies-grad-cap .cap-tassel{stroke:#fff;stroke-width:3.5}
-.hero h1 .studies-grad-cap .cap-tassel-tip{fill:#fff}
-@media(max-width:600px){.hero h1 .studies-cap-wrap{padding-right:.5em}.hero h1 .studies-grad-cap{width:.43em;height:.4em;top:.04em;right:0}}
-
-/* Keep the full stop attached to studies and the graduation cap stationary. */
-.hero h1 .studies-cap-wrap{padding-right:0!important}
-.hero h1 .studies-grad-cap{right:-.12em;top:-.45em;animation:none!important;transform:rotate(-9deg)}
-@media(max-width:600px){.hero h1 .studies-grad-cap{right:-.09em;top:-.4em}}
-
-/* Final headline treatment: static all-black cap inline before studies, no floating punctuation. */
-.hero h1 .studies-cap-wrap{display:inline;position:static;padding:0!important;white-space:normal}
-.hero h1 .studies-grad-cap{position:static!important;display:inline-block;vertical-align:baseline;width:.49em;height:.43em;margin-right:.12em;overflow:visible;animation:none!important;transform:none!important}
-.hero h1 .studies-grad-cap .cap-board,.hero h1 .studies-grad-cap .cap-crown,.hero h1 .studies-grad-cap .cap-tassel-tip{fill:#000!important}
-.hero h1 .studies-grad-cap .cap-tassel{stroke:#000!important;stroke-width:3.5}
-@media(max-width:600px){.hero h1 .studies-grad-cap{width:.45em;height:.4em;margin-right:.1em}}
-
-/* Local community card in UniTails brand pink. */
-#about .tile.community-pink{background:#FF806B!important;color:#20382E!important;border-color:#20382E!important}
-#about .tile.community-pink h3,#about .tile.community-pink p{color:#20382E!important}
-
-#about .community-house-icon{display:block;width:40px;height:40px;max-width:100%;filter:none!important}
-
-/* Override global grayscale emoji treatment specifically for the colourful house. */
-#about .tile.community-pink > .emoji{filter:none!important;-webkit-filter:none!important;opacity:1!important}
-#about .tile.community-pink .community-house-icon{filter:none!important;-webkit-filter:none!important;opacity:1!important}
-
-/* Home visits service card uses UniTails brand pink. */
-#services .tile.home-visits-pink{background:#FF806B!important;color:#20382E!important;border-color:#20382E!important}
-#services .tile.home-visits-pink h3,#services .tile.home-visits-pink p{color:#20382E!important}
-
-/* Official logo as a small inline accent at the end of the choice heading. */
-#how .choice-heading-logo{display:inline-block;width:1.05em;height:1.05em;object-fit:contain;vertical-align:-.2em;margin-left:.12em;filter:none!important}
-
-/* Match the logo size used in the homepage header. */
-#how .choice-heading-logo{width:112px!important;height:94px!important;max-width:none;vertical-align:middle;margin-left:12px}
-@media(max-width:800px){#how .choice-heading-logo{width:96px!important;height:82px!important}}
-</style>
-<style>
-:root{--pink:#FF806B;--turq:#00b8c4;--yellow:#ffd84d;--lime:#E6EDB9;--lilac:#FF806B;--ink:#20382E;--paper:#fffdf7}
-body{color:var(--ink);background:var(--paper)}header{padding:10px 6%;box-shadow:0 2px 18px #1111110a}.logo svg{width:90px;height:83px;fill:var(--pink)}.logo .paw-word{font-size:20px}nav{gap:20px;align-items:center;font-weight:700}nav a:hover{color:#365C48}
-button,.btn{background:var(--ink);color:white}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #00b8c4;outline-offset:3px}.btn-pink{background:var(--pink);color:#20382E}.btn-white{background:white;color:#20382E;border:2px solid #20382E}.btn-turq{background:var(--turq);color:#10252a}
-h1,h2,h3{font-family:'DM Sans',Arial,sans-serif;font-weight:800;letter-spacing:-.055em}h1{font-size:clamp(43px,5.8vw,83px);line-height:1.03}h2{font-size:clamp(32px,3.7vw,52px)}h3{font-size:23px}.hero{margin:20px 4% 0;padding:52px 5%;border-radius:34px;background:var(--pink);grid-template-columns:1.05fr .95fr;gap:3%}.hero p{color:#27222b}.hero .kicker{background:white;color:var(--ink);border:1px solid #181818;border-radius:50px;display:inline-block;padding:9px 14px;letter-spacing:0;text-transform:none}.hero-art{min-height:385px;background:#fff;border:2px solid #20382E;border-radius:38px;box-shadow:none}.hero-art .pet{filter:none}.bubble{font-size:12px;border:1px solid #222}.b1{background:var(--yellow)}.b2{background:var(--lime)}
-section{padding:72px 6%}.center{max-width:770px}.kicker{color:#365C48}.grid{grid-template-columns:repeat(3,1fr)}.tile{border:2px solid #252525;box-shadow:none}.tile:nth-child(1){background:var(--yellow)}.tile:nth-child(2){background:#d6f8f4}.tile:nth-child(3){background:#f0e8ff}.tile:hover{box-shadow:5px 6px 0 #20382E}.soft{background:#e7f9f7}.panel{border:2px solid #20382E}.panel:first-child{background:#e9e1ff}.panel:nth-child(2){background:#fff0d8}.trust{background:#f6f0ff;color:var(--ink);text-align:left}.trust p{color:#3b4147;max-width:850px;margin:0}.trust .kicker{color:#365C48!important}.trust-list{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:25px}.trust-list div{padding:20px;border:2px solid #222;border-radius:16px;background:#fff}.trust-list b{display:block;margin-bottom:6px}.trust-list span{font-size:13px;line-height:1.6}footer{background:#e9f8f6;color:#1c2830;border-top:2px solid #20382E}footer a{text-decoration:underline}.notice{background:#fff1c7}.success{background:#e2f6df}.mobile-nav{display:none}
-@media(max-width:800px){header{flex-wrap:wrap}.logo svg{width:73px;height:70px}nav{display:flex;order:3;overflow:auto;width:100%;white-space:nowrap;padding-bottom:8px;font-size:12px}.hero{grid-template-columns:1fr;padding:40px 6%;margin:10px 3%}.hero-art{min-height:270px}.grid,.split,.trust-list{grid-template-columns:1fr}.hero-art .pet span:nth-child(1){font-size:78px}.hero-art .pet span:nth-child(2){font-size:67px}.hero-art .pet span:nth-child(3){font-size:53px}.hero-art .pet span:nth-child(4){font-size:44px}}
-
-
-/* PDF-inspired UniTails visual system */
-:root{--pink:#FF806B;--ink:#20382E;--paper:#fff;--yellow:#ffd84d;--lime:#E6EDB9;--lilac:#FF806B;--turquoise:#00b8c4}
-body{background:#fff;color:#20382E}header{background:#fff;box-shadow:none;border:0;padding:8px 4%}nav{font-size:13px;gap:20px}nav a{font-weight:700}
-.logo svg{width:72px;height:68px;fill:#FF806B}.logo .paw-word{font-size:19px;fill:#fff}
-.hero{background:#FF806B;border-radius:32px;margin:12px 3% 0;padding:42px 4%;grid-template-columns:1.15fr .85fr;gap:5%;min-height:460px}
-.hero h1{font-family:'DM Sans',Arial,sans-serif;font-size:clamp(42px,5.3vw,78px);line-height:1.04;letter-spacing:-.065em;font-weight:800;color:#20382E}
-.hero p{font-size:16px;color:#20382E}.hero .kicker{background:#fff;border:2px solid #20382E;color:#20382E;border-radius:40px;padding:9px 15px;letter-spacing:0;font-weight:700}
-.hero-art{background:#fff;border:2px solid #20382E;border-radius:34px;min-height:350px;box-shadow:none;overflow:hidden;display:block}.hero-photo{width:100%;height:100%;min-height:350px;object-fit:cover;object-position:center}
-.actions button,.btn-pink{border:2px solid #20382E;background:#20382E;color:#fff}.actions .btn-white{background:#fff;color:#20382E}
-section{padding:64px 4%}.center{max-width:860px}.center h2{font-size:clamp(32px,4.1vw,55px)}h2,h3{font-family:'DM Sans',Arial,sans-serif;font-weight:800;letter-spacing:-.055em}
-.grid{gap:18px}.tile{border:2px solid #20382E;box-shadow:none;border-radius:22px;background:#fff}.grid .tile:first-child{background:#FF806B}.grid .tile:nth-child(2){background:#fff}.grid .tile:nth-child(3){background:#20382E!important;color:#fff}.grid .tile:nth-child(3) p{color:#eee}
-.soft{background:#fff}.panel{border:2px solid #20382E;border-radius:26px;background:#20382E;color:#fff}.panel p,.panel li{color:#f1f1f1}.panel:nth-child(2){background:#fff;color:#20382E}.panel:nth-child(2) p,.panel:nth-child(2) li{color:#303030}
-.panel .kicker{color:#FF806B}.panel button{background:#FF806B;color:#20382E;border:1px solid #20382E}.pet-photo-strip{margin:25px 0 30px;border:2px solid #20382E;border-radius:26px;overflow:hidden;background:#f7f7f7;height:220px;display:flex;align-items:center;justify-content:center}.pet-photo-strip img{width:100%;height:100%;object-fit:cover;object-position:center}
-.trust{background:#FF806B;color:#20382E;border-radius:30px;margin:10px 3%;text-align:left}.trust p{color:#20382E}.trust-list>div{background:#fff;color:#20382E;border:2px solid #20382E}.trust-list span{color:#444}
-footer{background:#FF806B;color:#20382E;margin:0 3% 20px;border-radius:26px}.notice{background:#fff2cc}
-@media(max-width:800px){.hero{grid-template-columns:1fr;padding:28px 5%}.hero-art,.hero-photo{min-height:260px}.grid,.split{grid-template-columns:1fr}.pet-photo-strip{height:145px}header{flex-wrap:wrap}nav{display:flex;order:3;width:100%;overflow:auto;white-space:nowrap}}
-
-/* Service cards: fixed image frame and consistent card layout */
-#services>.grid{align-items:stretch;grid-template-columns:repeat(3,minmax(0,1fr))}
-#services>.grid>.tile{display:flex;flex-direction:column;min-width:0;min-height:365px;padding:24px!important;overflow:hidden}
-#services>.grid>.tile>img.dog-walking-photo,#services>.grid>.tile>img.pet-sitting-photo{display:block!important;flex:none!important;width:100%!important;height:210px!important;min-height:210px!important;max-height:210px!important;aspect-ratio:auto!important;object-fit:cover!important;border-radius:16px}
-#services>.grid>.tile>img.dog-walking-photo{object-position:center center!important}
-#services>.grid>.tile>img.pet-sitting-photo{object-position:center 38%!important}
-#services>.grid>.tile>.emoji{display:flex;align-items:center;justify-content:center;width:100%;height:210px;min-height:210px;border-radius:16px;background:#202020;font-size:58px}
-#services>.grid>.tile>h3{margin-top:18px}
-#services>.grid>.tile>p{margin-bottom:0}
-@media(max-width:800px){#services>.grid{grid-template-columns:1fr}#services>.grid>.tile{min-height:0}}
-
-#services>.grid>.tile>img.home-visits-photo{display:block!important;flex:none!important;width:100%!important;height:210px!important;min-height:210px!important;max-height:210px!important;object-fit:cover!important;object-position:center!important;border-radius:16px}
-
-/* Mobile navigation: compact header and menu that opens only on demand */
-@media(max-width:950px){
- header{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 5%;min-height:84px}
- header .logo{display:inline-flex;align-items:center;flex:0 0 auto}
- header .logo svg{width:74px;height:72px}
- header .menu-toggle{display:inline-flex;order:2;margin-left:auto;padding:10px 16px;font-size:15px;line-height:1.2;border-radius:999px;min-height:44px}
- header #primary-nav{display:none!important;order:3;flex:0 0 100%;width:100%;max-width:100%;overflow:visible;white-space:normal;margin:4px 0 0;padding:8px 0 10px;border-top:1px solid #ddd;flex-direction:column;align-items:stretch;gap:0}
- header #primary-nav.is-open{display:flex!important}
- header #primary-nav a{display:block;text-align:left;font-size:16px;line-height:1.35;padding:13px 12px;border-bottom:1px solid #eee}
- header>button:not(.menu-toggle){display:none}
-}
-</style>
-
-<style id="unitails-design-system-2026">
-/* Consolidated visual system: one signature pink, neutral surfaces, consistent spacing. */
-:root{--ut-pink:#FF806B;--ut-ink:#20382E;--ut-muted:#4b4b4b;--ut-line:#e7e7e7;--ut-radius:20px;--ut-space:24px}
-body{background:#fff;color:var(--ut-ink)}
-section{padding:76px 5%}
-.center{margin-bottom:36px}
-.center h2{letter-spacing:-.045em}
-.grid,.split{gap:22px}
-/* Quiet card surfaces; photography and CTAs provide the colour. */
-#about .grid .tile,#services .grid .tile,#about .grid .tile.community-pink,#services .grid .tile.home-visits-pink{background:#fff!important;color:var(--ut-ink)!important;border:1px solid var(--ut-line)!important;border-radius:var(--ut-radius)!important;box-shadow:0 8px 24px rgba(0,0,0,.045)!important}
-#about .grid .tile h3,#services .grid .tile h3{color:var(--ut-ink)!important}
-#about .grid .tile p,#services .grid .tile p{color:var(--ut-muted)!important}
-#about .grid .tile:hover,#services .grid .tile:hover{box-shadow:0 12px 30px rgba(0,0,0,.09)!important;transform:translateY(-2px)}
-#about .grid .tile{padding:28px!important}
-#about .grid .tile .emoji{background:none!important;filter:none!important;-webkit-filter:none!important}
-#about .grid .tile .community-house-icon{filter:none!important;-webkit-filter:none!important}
-#services>.grid>.tile{padding:24px!important;min-height:365px}
-#services>.grid>.tile>img{border-radius:14px!important}
-/* Make the two audience panels equally calm and legible. */
-#how #students,#how #owners{background:#fff!important;color:var(--ut-ink)!important;border:1px solid var(--ut-line)!important;border-radius:var(--ut-radius)!important;box-shadow:0 8px 24px rgba(0,0,0,.045)}
-#how #students p,#how #owners p,#how #students li,#how #owners li{color:var(--ut-muted)!important}
-#how #students h2,#how #owners h2{color:var(--ut-ink)!important}
-#how #students .kicker,#how #owners .kicker{color:#365C48!important}
-/* Reserve pink for the hero and primary conversion buttons. */
-#how .panel button,.btn-pink{background:var(--ut-pink)!important;color:#20382E!important;border:1px solid #20382E!important}
-#services .pet-photo-strip{height:150px;border:1px solid var(--ut-line);border-radius:var(--ut-radius);margin:22px 0 30px}
-/* Neutral trust and footer sections avoid competing with the hero. */
-.trust{background:#fafafa!important;color:var(--ut-ink)!important;border:1px solid var(--ut-line);border-radius:var(--ut-radius)!important}
-.trust h2,.trust .kicker,.trust p{color:var(--ut-ink)!important}
-.trust-list>div{border:1px solid var(--ut-line)!important;border-radius:16px!important;box-shadow:none!important}
-footer{background:#20382E!important;color:#f6f6f6!important;border-radius:var(--ut-radius)!important}
-@media(max-width:800px){section{padding:56px 5%}#services .pet-photo-strip{height:105px}#services>.grid>.tile{min-height:0}}
-@media(prefers-reduced-motion:reduce){#about .grid .tile,#services .grid .tile{transition:none!important;transform:none!important}}
-</style>
-
-<style id="unitails-audience-pathways">
-/* Clear, equal entry points for the marketplace's two audiences. */
-.hero .hero-pathway-hint{font-weight:700;font-size:15px;margin:24px 0 0;max-width:420px}
-.audience-pathways{padding:58px 5% 66px;background:#fff}
-.audience-pathways-intro{text-align:center;margin:0 auto 26px}
-.audience-pathways-intro h2{margin:10px 0 0;font-size:clamp(28px,3vw,42px)}
-.audience-pathway-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:1120px;margin:0 auto}
-.audience-pathway-card{display:flex;flex-direction:column;align-items:flex-start;min-width:0;gap:12px;background:#fff;border:1px solid #e7e7e7;border-radius:20px;padding:30px;box-shadow:0 8px 24px rgba(0,0,0,.045)}
-.audience-pathway-card.student-pathway{border-top:5px solid #FF806B}
-.audience-pathway-card.owner-pathway{border-top:5px solid #20382E}
-.audience-pathway-icon{font-size:32px;line-height:1.1;filter:none!important}
-.audience-pathway-card h3{font-size:clamp(24px,2.4vw,32px);margin:0;letter-spacing:-.04em;color:#20382E}
-.audience-pathway-card p{color:#4b4b4b;margin:0;line-height:1.55;max-width:480px}
-.audience-pathway-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:auto;padding-top:12px}
-.audience-pathway-actions .pathway-cta{background:#FF806B!important;border:1px solid #20382E!important;color:#20382E!important;padding:13px 19px;border-radius:999px;font-weight:700}
-.audience-pathway-card.owner-pathway .pathway-cta{background:#20382E!important;color:#fff!important}
-.audience-pathway-actions .pathway-link{font-weight:700;text-decoration:underline;text-underline-offset:4px;color:#20382E}
-.audience-pathways-note{text-align:center;color:#555;font-size:12px;margin:20px auto 0;max-width:700px}
-@media(max-width:800px){.audience-pathways{padding:42px 5% 50px}.audience-pathway-grid{grid-template-columns:1fr;gap:16px}.audience-pathway-card{padding:24px}}
-</style>
-
-<style id="unitails-equal-panel-alignment">
-/* Keep the student and pet-owner calls to action aligned despite different copy lengths. */
-#how .split{align-items:stretch}
-#how .split>.panel{display:flex!important;flex-direction:column!important;align-items:stretch!important;height:100%}
-#how .split>.panel .steps{flex:1 1 auto!important}
-#how .split>.panel>button{align-self:flex-start!important;margin-top:auto!important}
-@media(max-width:800px){#how .split>.panel{height:auto}}
-</style>
-
-<style id="unitails-editorial-services">
-/* Editorial service tiles: image-led, minimal chrome, consistent crop. */
-#services>.grid{gap:26px!important;align-items:start!important}
-#services>.grid>.tile,#services>.grid>.tile.home-visits-pink{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;min-height:0!important;overflow:visible!important;display:flex!important;flex-direction:column!important;transform:none!important}
-#services>.grid>.tile:hover{box-shadow:none!important;transform:none!important}
-#services>.grid>.tile>img.dog-walking-photo,#services>.grid>.tile>img.pet-sitting-photo,#services>.grid>.tile>img.home-visits-photo{display:block!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:4/3!important;object-fit:cover!important;object-position:center!important;border-radius:24px!important;flex:none!important}
-#services>.grid>.tile>img.pet-sitting-photo{object-position:center 38%!important}
-#services>.grid>.tile>h3{font-size:clamp(24px,2.3vw,31px)!important;line-height:1.15!important;letter-spacing:-.045em!important;font-weight:800!important;margin:20px 0 7px!important;color:#20382E!important}
-#services>.grid>.tile>p{font-size:15px!important;line-height:1.55!important;color:#555!important;margin:0!important;max-width:360px}
-@media(max-width:800px){#services>.grid{gap:34px!important}#services>.grid>.tile>img.dog-walking-photo,#services>.grid>.tile>img.pet-sitting-photo,#services>.grid>.tile>img.home-visits-photo{aspect-ratio:4/3!important;border-radius:20px!important}}
-</style>
-
-<style id="unitails-butter-yellow-accent">
-/* Restrained secondary accent: butter yellow #E6EDB9. Pink remains the primary brand colour. */
-:root{--ut-butter:#E6EDB9;--ut-ivory:#FFFDF8}
-/* Warm highlight on the student pathway, without recolouring the entire card. */
-.audience-pathway-card.student-pathway .audience-pathway-icon{display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:18px;background:var(--ut-butter);filter:none!important}
-/* A second, small yellow cue for the student information panel. */
-#how #students>.kicker{display:inline-block;align-self:flex-start;background:var(--ut-butter);color:#20382E!important;padding:8px 12px;border-radius:999px;letter-spacing:.06em}
-/* Subtle warmth in the community-focused value card; keep cards white. */
-#about .grid .tile.community-pink .emoji{display:inline-flex;align-items:center;justify-content:center;width:62px;height:62px;border-radius:18px;background:var(--ut-butter)!important}
-/* Small accent behind the services section label, not the photography. */
-#services>.center>.kicker{display:inline-block;background:var(--ut-butter);color:#20382E!important;padding:7px 13px;border-radius:999px;letter-spacing:.1em}
-</style>
-
-<style id="unitails-owner-label-highlight">
-/* Give both audiences equal prominence with the same restrained yellow highlight. */
-#how #owners>.kicker{display:inline-block;align-self:flex-start;background:var(--ut-butter,#E6EDB9);color:#20382E!important;padding:8px 12px;border-radius:999px;letter-spacing:.06em}
-</style>
-
-<style id="unitails-bottom-cta-white-buttons">
-/* Both audience choices must be equally visible on the dark final CTA. */
-.bottom-cta .actions>button,.bottom-cta .actions>button.btn-white{background:#fff!important;color:#20382E!important;border:2px solid #fff!important;box-shadow:none!important}
-.bottom-cta .actions>button:hover,.bottom-cta .actions>button.btn-white:hover{background:#f4f4f4!important;color:#20382E!important;filter:none!important}
-</style>
-
-<style id="unitails-modal-close-style">
-/* Minimal, precise modal close control with accessible touch target. */
-#signup .modal-close{position:absolute!important;top:20px!important;right:20px!important;float:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;width:42px!important;height:42px!important;min-width:42px!important;padding:0!important;background:#f5f5f5!important;color:#20382E!important;border:1px solid #e8e8e8!important;border-radius:50%!important;box-shadow:none!important;line-height:1!important;transition:background .2s ease,transform .2s ease!important}
-#signup .modal-close svg{display:block;width:18px;height:18px;flex:none}
-#signup .modal-close:hover{background:#E6EDB9!important;transform:rotate(90deg)!important;filter:none!important}
-#signup .modal-close:focus-visible{outline:3px solid #FF806B!important;outline-offset:3px!important}
-#signup #formtitle{padding-right:48px}
-@media(prefers-reduced-motion:reduce){#signup .modal-close{transition:none!important}#signup .modal-close:hover{transform:none!important}}
-</style>
-
-<style id="unitails-small-black-modal-close">
-/* Compact circular black close button with a crisp white X. */
-#signup .modal-close{width:34px!important;height:34px!important;min-width:34px!important;top:18px!important;right:18px!important;background:#20382E!important;color:#fff!important;border:0!important;border-radius:50%!important;box-shadow:none!important;padding:0!important}
-#signup .modal-close svg{width:15px!important;height:15px!important;stroke:#fff!important}
-#signup .modal-close:hover{background:#292929!important;color:#fff!important;transform:none!important}
-#signup .modal-close:focus-visible{outline:3px solid #FF806B!important;outline-offset:3px!important}
-</style>
-
-<style id="unitails-perfect-circle-close">
-/* Lock both dimensions and prevent global button rules from stretching the circle. */
-#signup button.modal-close{box-sizing:border-box!important;display:grid!important;place-items:center!important;flex:none!important;aspect-ratio:1/1!important;width:34px!important;height:34px!important;min-width:34px!important;max-width:34px!important;min-height:34px!important;max-height:34px!important;inline-size:34px!important;block-size:34px!important;padding:0!important;margin:0!important;border:0!important;border-radius:50%!important;line-height:1!important;appearance:none!important;-webkit-appearance:none!important;background:#20382E!important;color:#fff!important}
-#signup button.modal-close svg{width:15px!important;height:15px!important;display:block!important;flex:none!important}
-</style>
-
-<style id="unitails-close-circle-final">
-/* Exact circular silhouette, including focus: no oval or external pink ring. */
-#signup button.modal-close{width:34px!important;height:34px!important;min-width:34px!important;max-width:34px!important;min-height:34px!important;max-height:34px!important;aspect-ratio:1!important;border-radius:9999px!important;overflow:hidden!important;outline:none!important;outline-offset:0!important;box-shadow:none!important;background:#20382E!important;color:#fff!important;transform:none!important}
-#signup button.modal-close:focus,#signup button.modal-close:focus-visible{outline:none!important;box-shadow:inset 0 0 0 2px #fff!important}
-#signup button.modal-close svg{width:14px!important;height:14px!important}
-</style>
-
-<style id="unitails-both-pathway-yellow-icons">
-/* Equal butter-yellow highlighting for both audience icons. */
-.audience-pathway-card.student-pathway .audience-pathway-icon,
-.audience-pathway-card.owner-pathway .audience-pathway-icon{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:58px!important;height:58px!important;border-radius:18px!important;background:#E6EDB9!important;filter:none!important;-webkit-filter:none!important}
-</style>
-
-<style id="unitails-organic-mobile-header">
-/* Floating, softly rounded mobile navigation instead of a full-width white strip. */
-@media(max-width:800px){
- header{position:sticky!important;top:10px!important;z-index:100!important;box-sizing:border-box!important;width:calc(100% - 28px)!important;max-width:none!important;margin:10px 14px 14px!important;padding:10px 16px!important;min-height:86px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;flex-wrap:wrap!important;background:#fff!important;border:1px solid rgba(17,17,17,.07)!important;border-radius:26px!important;box-shadow:0 10px 30px rgba(17,17,17,.09)!important}
- header .logo{flex:0 0 auto!important;display:inline-flex!important;align-items:center!important}
- header .brand-logo-layers{width:82px!important;height:72px!important}
- header .menu-toggle{flex:0 0 auto!important;margin-left:auto!important;border-radius:999px!important;padding:10px 17px!important;min-height:44px!important;white-space:nowrap!important}
- header #primary-nav.is-open{flex-basis:100%!important;width:100%!important;order:5!important;margin-top:6px!important;padding:12px 0 4px!important;border-top:1px solid #eee!important}
- header>.btn-pink{display:none!important}
-}
-@media(max-width:380px){header{width:calc(100% - 20px)!important;margin-left:10px!important;margin-right:10px!important;padding:8px 12px!important}}
-</style>
-
-<style id="unitails-mobile-home-return">
-.mobile-home-return{display:none}
-@media(max-width:800px){.mobile-home-return{position:fixed;bottom:calc(22px + env(safe-area-inset-bottom,0px));right:18px;z-index:95;display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:#20382E;color:#fff;border:2px solid #fff;box-shadow:0 5px 18px #0003;text-decoration:none;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(10px);transition:opacity .2s ease,transform .2s ease,visibility .2s ease}.mobile-home-return.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}.mobile-home-return:focus-visible{outline:3px solid #FF806B;outline-offset:3px}}
-@media(prefers-reduced-motion:reduce){.mobile-home-return{transition:none}}
-</style>
-
-<style id="unitails-mobile-header-clean-top">
-/* One edge-to-edge mobile header: flush at top, rounded only at bottom. */
-@media(max-width:800px){
- body{padding-top:104px!important}
- body>header{position:fixed!important;inset:0 0 auto 0!important;top:0!important;left:0!important;right:0!important;width:100%!important;max-width:100%!important;margin:0!important;padding:12px 22px!important;min-height:104px!important;box-sizing:border-box!important;background:#fff!important;border:0!important;border-radius:0 0 28px 28px!important;box-shadow:0 8px 22px rgba(0,0,0,.08)!important;z-index:100!important}
- body>header .brand-logo-layers{width:82px!important;height:72px!important}
-}
-@media(max-width:380px){body>header{padding-inline:16px!important}}
-</style>
-
-<style id="unitails-menu-icon-only-close">
-@media(max-width:800px){header .menu-toggle{width:154px!important;min-width:154px!important;max-width:154px!important;height:48px!important;min-height:48px!important;box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;background:#fff!important;color:#20382E!important;border:2px solid #20382E!important;border-radius:999px!important;padding:0 12px!important}header .menu-toggle[aria-expanded="true"]{background:#fff!important;color:#20382E!important}header .menu-close-glyph{font-family:Arial,sans-serif;font-size:30px;font-weight:400;line-height:1;display:block;transform:translateY(-1px)}}
-</style>
-
-<style id="unitails-three-lime-benefit-icons">
-/* Consistent electric-lime icon tiles across all three Why UniTails cards. */
-#about .grid .tile{background:#fff!important;color:#20382E!important;border-color:#e9e9e9!important}
-#about .grid .tile h3{color:#20382E!important}
-#about .grid .tile p{color:#555!important}
-#about .grid .tile > .emoji,#about .grid .tile.community-pink > .emoji{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:62px!important;height:62px!important;border-radius:18px!important;background:#E6EDB9!important;filter:none!important;-webkit-filter:none!important;font-size:30px!important}
-#about .grid .tile > .emoji svg{max-width:42px;max-height:42px}
-</style>
-
-<style id="unitails-unified-pink-cta">
-/* One primary CTA treatment for both audiences; lime remains an icon accent. */
-.audience-pathway-actions .pathway-cta,
-.audience-pathway-card.owner-pathway .pathway-cta{background:#FF806B!important;color:#20382E!important;border:1px solid #20382E!important;border-radius:999px!important;font-weight:700!important}
-.audience-pathway-actions .pathway-cta:hover,
-.audience-pathway-card.owner-pathway .pathway-cta:hover{background:#eb1684!important;color:#20382E!important}
-</style>
-
-<style id="unitails-how-section-compact-anchor">
-/* Keep the How It Works heading visible beneath the desktop header while reducing wasted space. */
-@media(min-width:801px){#how{padding-top:30px!important;scroll-margin-top:96px!important}#how>.center{margin-bottom:20px!important}#how>.center h2{margin-top:8px!important;margin-bottom:0!important}#how .split{gap:20px!important}}
-@media(max-width:800px){#how{scroll-margin-top:110px!important;padding-top:28px!important}#how>.center{margin-bottom:20px!important}}
-</style>
-
-<style id="unitails-audience-focused-view">
-/* Audience-specific menu links show only the relevant card. How It Works shows both. */
-body.unitails-student-view #how #owners,body.unitails-owner-view #how #students{display:none!important}
-body.unitails-student-view #how .split,body.unitails-owner-view #how .split{grid-template-columns:minmax(0,1fr)!important;max-width:720px;margin-left:auto;margin-right:auto}
-</style>
-
-<style id="unitails-mobile-three-benefits-one-screen">
-/* Compact mobile benefits: all three categories visible in one viewport. */
-@media(max-width:800px){
- #about{padding:12px 5% 28px!important;scroll-margin-top:112px!important}
- #about>.center{margin:0 0 13px!important}
- #about>.center .kicker{font-size:11px!important;letter-spacing:.1em!important;margin:0 0 5px!important}
- #about>.center h2{font-size:clamp(23px,5.8vw,29px)!important;line-height:1.13!important;margin:0!important;letter-spacing:-.035em!important}
- #about>.grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;margin:0!important}
- #about>.grid>.tile{display:grid!important;grid-template-columns:49px minmax(0,1fr)!important;grid-template-rows:auto auto!important;column-gap:13px!important;row-gap:3px!important;align-items:center!important;min-height:0!important;padding:13px!important;border-radius:19px!important;box-shadow:0 4px 14px rgba(0,0,0,.04)!important;transform:none!important}
- #about>.grid>.tile>.emoji,#about>.grid>.tile.community-pink>.emoji{grid-column:1!important;grid-row:1 / 3!important;width:49px!important;height:49px!important;border-radius:14px!important;font-size:25px!important;align-self:center!important}
- #about>.grid>.tile>.emoji svg{width:35px!important;height:35px!important}
- #about>.grid>.tile>h3{grid-column:2!important;grid-row:1!important;font-size:19px!important;line-height:1.2!important;margin:0!important}
- #about>.grid>.tile>p{grid-column:2!important;grid-row:2!important;font-size:12px!important;line-height:1.4!important;margin:0!important;display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;line-clamp:2!important;overflow:hidden!important}
-}
-</style>
-
-<style id="unitails-mobile-benefits-full-copy">
-/* Keep all three cards compact without truncating important information. */
-@media(max-width:800px){
- #about>.grid>.tile>p{display:block!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;-webkit-box-orient:initial!important;overflow:visible!important;text-overflow:clip!important;white-space:normal!important;font-size:12px!important;line-height:1.38!important}
- #about>.grid>.tile{height:auto!important;min-height:0!important;align-items:center!important}
-}
-</style>
-
-<style id="unitails-mobile-services-full-copy">
-@media(max-width:800px){
- #services{scroll-margin-top:118px!important;padding-top:14px!important}
- #services>.center{margin-bottom:15px!important}
- #services>.center h2{font-size:clamp(25px,6vw,32px)!important;line-height:1.14!important}
- #services>.grid>.tile>p{display:block!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;overflow:visible!important;text-overflow:clip!important;white-space:normal!important}
-}
-</style>
-
-<style id="unitails-mobile-services-three-visible">
-/* Mobile-only compact service list: three services visible together without truncating copy. */
-@media(max-width:800px){
- #services{padding:12px 5% 28px!important;scroll-margin-top:115px!important}
- #services>.center{margin:0 0 12px!important}
- #services>.center .kicker{font-size:11px!important;margin:0 0 4px!important}
- #services>.center h2{font-size:clamp(23px,5.8vw,29px)!important;line-height:1.12!important;margin:0 0 5px!important}
- #services>.center>p{font-size:12px!important;line-height:1.4!important;margin:0!important}
- #services>.grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;margin:0!important}
- #services>.grid>.tile{display:grid!important;grid-template-columns:90px minmax(0,1fr)!important;grid-template-rows:auto auto!important;column-gap:13px!important;row-gap:4px!important;align-content:center!important;min-height:0!important;height:auto!important;padding:12px!important;border:1px solid #e7e7e7!important;border-radius:19px!important;background:#fff!important;box-shadow:0 4px 14px rgba(0,0,0,.045)!important;overflow:visible!important;transform:none!important}
- #services>.grid>.tile>img.dog-walking-photo,#services>.grid>.tile>img.pet-sitting-photo,#services>.grid>.tile>img.home-visits-photo{grid-column:1!important;grid-row:1 / 3!important;width:90px!important;height:90px!important;min-height:90px!important;max-height:90px!important;aspect-ratio:1/1!important;object-fit:cover!important;border-radius:13px!important;margin:0!important;align-self:center!important}
- #services>.grid>.tile>h3{grid-column:2!important;grid-row:1!important;font-size:19px!important;line-height:1.18!important;margin:0!important}
- #services>.grid>.tile>p{grid-column:2!important;grid-row:2!important;font-size:12px!important;line-height:1.4!important;margin:0!important;display:block!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;overflow:visible!important;white-space:normal!important}
-}
-</style>
-
-<style id="unitails-mobile-home-visits-consistency">
-/* Override the older editorial home-visits exception on mobile only. */
-@media(max-width:800px){
- #services>.grid>article.tile.home-visits-pink{display:grid!important;grid-template-columns:90px minmax(0,1fr)!important;grid-template-rows:auto auto!important;column-gap:13px!important;row-gap:4px!important;align-content:center!important;min-height:0!important;height:auto!important;padding:12px!important;border:1px solid #e7e7e7!important;border-radius:19px!important;background:#fff!important;box-shadow:0 4px 14px rgba(0,0,0,.045)!important;overflow:visible!important}
- #services>.grid>article.tile.home-visits-pink>img.home-visits-photo{grid-column:1!important;grid-row:1 / 3!important;width:90px!important;height:90px!important;min-height:90px!important;max-height:90px!important;aspect-ratio:1/1!important;object-fit:cover!important;object-position:center!important;border-radius:13px!important;margin:0!important;align-self:center!important}
- #services>.grid>article.tile.home-visits-pink>h3{grid-column:2!important;grid-row:1!important;font-size:19px!important;line-height:1.18!important;margin:0!important;color:#20382E!important}
- #services>.grid>article.tile.home-visits-pink>p{grid-column:2!important;grid-row:2!important;font-size:12px!important;line-height:1.4!important;margin:0!important;color:#555!important;display:block!important;overflow:visible!important;white-space:normal!important}
-}
-</style>
-
-<style id="unitails-desktop-services-centered">
-/* Centre the services composition within the desktop viewport, with less empty space above it. */
-@media(min-width:801px){
- #services{padding-top:24px!important;padding-bottom:48px!important;scroll-margin-top:104px!important}
- #services>.center{max-width:1000px!important;margin:0 auto 26px!important;text-align:center!important}
- #services>.center .kicker{margin-bottom:10px!important}
- #services>.center h2{margin:0 auto 12px!important;text-align:center!important}
- #services>.center p{max-width:780px!important;margin:0 auto!important;text-align:center!important}
- #services>.grid{max-width:1240px!important;margin-left:auto!important;margin-right:auto!important;gap:24px!important}
-}
-</style>
-
-<style id="unitails-services-desktop-visual-centering">
-@media(min-width:801px){
- #services{max-width:1440px!important;margin-left:auto!important;margin-right:auto!important;padding-left:4.5%!important;padding-right:4.5%!important}
- #services>.grid{width:100%!important;max-width:1160px!important;margin:0 auto!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:22px!important;align-items:start!important}
- #services>.grid>.tile{min-width:0!important;margin:0!important}
-}
-</style>
-
-<style id="unitails-services-raise-desktop-content">
-/* Reduce the blank area above the services heading while retaining card alignment. */
-@media(min-width:801px){
- #services{padding-top:0!important;padding-bottom:36px!important}
- #services>.center{margin-bottom:20px!important}
- #services>.center .kicker{margin-bottom:7px!important}
- #services>.center h2{margin-bottom:8px!important}
-}
-</style>
-
-<style id="unitails-mobile-hero-first-screen-photo">
-/* Show the main message and a meaningful portion of the hero photograph on the first mobile screen. */
-@media(max-width:800px){
- .hero{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:16px!important;padding:22px 20px 20px!important;margin:0 12px 0!important;border-radius:28px!important;min-height:0!important}
- .hero>.hero-art{width:100%!important;min-height:0!important;height:clamp(180px,27vh,270px)!important;aspect-ratio:auto!important;border-radius:22px!important;overflow:hidden!important}
- .hero .hero-photo{display:block!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;object-fit:cover!important;object-position:center 45%!important}
- .hero h1{font-size:clamp(35px,8.2vw,47px)!important;line-height:1.02!important;letter-spacing:-.055em!important;margin:16px 0 14px!important}
- .hero .kicker{font-size:clamp(10px,2.8vw,13px)!important;line-height:1.25!important;padding:8px 11px!important;max-width:100%!important}
- .hero p{font-size:clamp(13px,3.6vw,16px)!important;line-height:1.4!important;margin:0 0 10px!important}
- .hero p[style]{font-size:12px!important;line-height:1.35!important;margin:10px 0 0!important}
-}
-</style>
-
-
-<style id="unitails-mobile-section-views">
-#primary-nav .mobile-section-link,.mobile-how-intro,.hero-paths,main#home .journey-next{display:none}
-@media(max-width:800px){
-  body>header{position:fixed!important;inset:0 0 auto!important;transform:none!important;transition:none!important;z-index:100!important}
-  body>header #primary-nav.is-open .mobile-section-link{display:block}
-  body>header #primary-nav.is-open{
-    max-height:calc(100vh - 124px);max-height:calc(100dvh - 124px - env(safe-area-inset-bottom,0px));
-    overflow-y:auto;overscroll-behavior:contain;
-  }
-  body>header #primary-nav a[aria-current="page"]{color:#365C48;font-weight:800}
-  html.unitails-mobile-views{scroll-behavior:auto;scroll-padding-top:0}
-  html.unitails-mobile-views main#home{min-height:calc(100svh - 104px)}
-  html.unitails-mobile-views main#home>.mobile-section-inactive,
-  html.unitails-mobile-views main#home #how .split.mobile-section-inactive,
-  html.unitails-mobile-views main#home #how .split>.panel.mobile-section-inactive,
-  html.unitails-mobile-views body>footer.mobile-section-inactive{display:none!important}
-  html.unitails-mobile-views main#home:has(> #get-involved:not(.mobile-section-inactive)){min-height:0}
-  html.unitails-mobile-views main#home>section{scroll-margin-top:0!important}
-  html.unitails-mobile-views main#home>section:is(#about,#services){padding-top:16px!important}
-  html.unitails-mobile-views main#home>#how{padding:16px 5% 24px!important}
-  html.unitails-mobile-views main#home>#how .split{grid-template-columns:minmax(0,1fr)!important;margin:0 auto!important}
-  html.unitails-mobile-views main#home>#how .split>.panel{min-height:0!important;height:auto!important;gap:12px}
-  html.unitails-mobile-views main#home>#how .panel h2{font-size:clamp(26px,7.5vw,36px);line-height:1.08;margin:0}
-  html.unitails-mobile-views main#home>#how .panel p{margin:0;line-height:1.5}
-  html.unitails-mobile-views main#home>#how .panel .steps{margin:0;line-height:1.5}
-  html.unitails-mobile-views .mobile-how-intro:not(.mobile-section-inactive){display:block}
-  .mobile-how-intro>.center{margin:0 auto 20px}
-  .mobile-how-intro h2{margin:8px 0 0}
-  .mobile-how-choices{display:grid;gap:10px}
-  .mobile-how-choices>a{display:flex;align-items:center;gap:12px;padding:14px;min-height:64px;border:1px solid #e4e4e4;border-radius:18px;background:#fff;color:#20382E;font-weight:800}
-  .mobile-how-choices>a span:first-child{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;background:#E6EDB9;border-radius:12px}
-  .mobile-how-choices>a span:last-child{margin-inline-start:auto}
-  html.unitails-mobile-views main#home{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
-  html.unitails-mobile-views main#home:has(> #get-involved:not(.mobile-section-inactive)){padding-bottom:0}
-  html.unitails-mobile-views .hero-paths{
-    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px
-  }
-  html.unitails-mobile-views .hero-paths>a,
-  html.unitails-mobile-views main#home .journey-next>a{
-    display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:44px;
-    padding:8px 12px;border:1.5px solid #20382E;border-radius:16px;background:#fff;color:#20382E;
-    font-size:14px;font-weight:800;line-height:1.2;white-space:normal;min-width:0;
-  }
-  html.unitails-mobile-views .hero-paths>a.hero-path-primary{background:#20382E;color:#fff}
-  html.unitails-mobile-views main#home .journey-next{
-    display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));
-    gap:8px;margin:18px 0 0;padding:0;width:100%;overflow:visible;white-space:normal;
-  }
-  html.unitails-mobile-views main#home .panel .journey-next{margin-top:0}
-  html.unitails-mobile-views :is(.hero-paths,.journey-next) a:focus-visible{
-    outline:2px solid #20382E;outline-offset:2px;box-shadow:0 0 0 5px #fff
-  }
-  html.unitails-mobile-views main#home>.hero{gap:12px!important;padding-top:16px!important}
-  html.unitails-mobile-views main#home>.hero h1{font-size:clamp(30px,8vw,46px)!important;margin:12px 0 10px!important}
-  html.unitails-mobile-views main#home>.hero>.hero-art{height:clamp(128px,25svh,255px)!important}
-  html.unitails-mobile-views main#home>.hero>.hero-art>img{min-height:0!important}
-  html.unitails-mobile-views main#home>:is(#faq,#get-involved){padding-top:24px!important}
-  html.unitails-mobile-views main#home>#trust{padding-top:24px!important}
-}
-</style>
-<style id="unitails-natural-mobile-scroll">
-/* A conventional continuous page: sections remain in document flow. */
-@media(max-width:800px){
- html{scroll-behavior:smooth!important;scroll-padding-top:116px!important}
- body{overflow-y:auto!important;height:auto!important;min-height:100svh}
- main#home{height:auto!important;min-height:0!important;overflow:visible!important;padding-bottom:0!important}
- main#home>section,main#home>.hero{scroll-margin-top:116px!important;min-height:0!important}
- #how #students,#how #owners{scroll-margin-top:116px!important}
- body.unitails-student-view #how #owners,body.unitails-owner-view #how #students{display:flex!important}
- #how .split{grid-template-columns:minmax(0,1fr)!important}
- .hero-paths{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
- .hero-paths>a,main#home .journey-next>a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;min-height:48px;border:1.5px solid #20382E;border-radius:16px;background:#fff;color:#20382E;font-size:14px;font-weight:700}
- .hero-paths>a.hero-path-primary{background:#20382E;color:#fff}
- main#home .journey-next{display:flex!important;flex-wrap:wrap;gap:10px;margin:20px 0 0;padding:0;white-space:normal;overflow:visible}
- .mobile-how-intro{display:none!important}
- main#home>.hero{padding-top:24px!important;padding-bottom:34px!important}
- main#home>section{padding-top:40px!important;padding-bottom:40px!important}
- main#home>#how .split{gap:18px!important}
- main#home>#how .panel{min-height:0!important;height:auto!important}
- main#home .journey-next a:focus-visible,.hero-paths a:focus-visible{outline:3px solid #20382E;outline-offset:3px}
-}
-@media(max-width:800px) and (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
-</style>
-<style id="unitails-mobile-continuous-layout-fix">
-/* Mobile: compact navigation, natural section rhythm, and unobstructed content. */
-@media(max-width:800px){
-  body{padding-top:80px!important}
-  body>header{min-height:80px!important;height:auto;padding:6px 18px!important;border-radius:0 0 20px 20px!important;gap:8px!important}
-  body>header .brand-logo-layers{width:64px!important;height:56px!important}
-  body>header .menu-toggle{width:118px!important;min-width:118px!important;max-width:118px!important;height:42px!important;min-height:42px!important;font-size:14px!important}
-  body>header #primary-nav.is-open{max-height:calc(100dvh - 90px - env(safe-area-inset-bottom,0px))!important}
-  main#home>section{padding-top:24px!important;padding-bottom:24px!important}
-  main#home>#how{padding-top:24px!important;padding-bottom:16px!important}
-  main#home>#how .split{gap:14px!important}
-  main#home>#how .panel{margin-bottom:0!important}
-  main#home>#services{padding-top:20px!important;padding-bottom:24px!important;margin-top:0!important}
-  main#home>#services>.center{margin-top:0!important}
-  main#home>.hero{padding-bottom:22px!important}
-  main#home>section,main#home>.hero,#how #students,#how #owners{scroll-margin-top:88px!important}
-  html{scroll-padding-top:88px!important}
-  .mobile-home-return{display:none!important}
-}
-</style>
-<style id="unitails-trust-redesign">
-/* Trust section: compact, scannable and consistent on mobile. */
-section.trust#trust{background:#fafafa!important;border:1px solid #e4e4e4!important;border-radius:28px!important;color:#20382E!important;max-width:1180px;margin:20px auto 28px!important;padding:clamp(26px,4vw,52px)!important;box-shadow:none!important}
-#trust .trust-intro{max-width:760px}
-#trust .kicker{display:inline-block!important;background:#E6EDB9!important;color:#20382E!important;border:0!important;border-radius:999px!important;padding:9px 15px!important;font-size:12px!important;letter-spacing:1.2px!important;text-transform:uppercase!important;font-weight:800!important}
-#trust h2{font-size:clamp(32px,4vw,52px)!important;line-height:1.1!important;letter-spacing:-.045em!important;margin:20px 0 14px!important;max-width:720px}
-#trust .trust-intro>p{font-size:clamp(16px,1.6vw,18px)!important;line-height:1.6!important;color:#4b4b4b!important;margin:0!important;max-width:700px!important}
-#trust .trust-list{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;margin-top:26px!important}
-#trust .trust-list>.trust-item{display:flex!important;align-items:flex-start!important;gap:14px!important;min-width:0!important;padding:20px!important;background:#fff!important;border:1px solid #e2e2e2!important;border-radius:20px!important;box-shadow:none!important}
-#trust .trust-icon{display:flex;align-items:center;justify-content:center;flex:0 0 48px;width:48px;height:48px;border-radius:14px;background:#E6EDB9;color:#20382E}
-#trust .trust-icon svg{width:25px;height:25px}
-#trust .trust-copy{min-width:0}
-#trust .trust-copy h3{font-size:17px!important;line-height:1.3!important;letter-spacing:-.02em!important;margin:0 0 7px!important;font-weight:750!important}
-#trust .trust-copy p{font-size:14px!important;line-height:1.55!important;color:#555!important;margin:0!important}
-#trust .trust-disclosure{margin:22px 0 0!important;padding:15px 17px!important;background:#f0f0f0!important;border-radius:13px!important;font-size:13px!important;line-height:1.6!important;color:#4b4b4b!important;max-width:none!important}
-#trust .trust-disclosure strong{color:#20382E}
-@media(max-width:800px){
-section.trust#trust{margin:12px 12px 24px!important;padding:26px 20px!important;border-radius:24px!important}
-#trust h2{font-size:clamp(30px,8vw,39px)!important;margin:16px 0 12px!important}
-#trust .trust-list{grid-template-columns:1fr!important;gap:10px!important;margin-top:20px!important}
-#trust .trust-list>.trust-item{padding:15px!important;gap:13px!important;border-radius:17px!important}
-#trust .trust-icon{flex-basis:44px;width:44px;height:44px;border-radius:12px}
-#trust .trust-copy h3{font-size:16px!important}
-#trust .trust-copy p{font-size:14px!important}
-#trust .trust-disclosure{margin-top:16px!important;padding:14px!important}
-}
-</style><style id="unitails-compact-mobile-trust">
-@media(max-width:800px){
-  section.trust#trust{padding:17px 16px 18px!important;margin:8px 12px 18px!important;border-radius:20px!important}
-  #trust .kicker{font-size:10px!important;letter-spacing:.65px!important;padding:7px 11px!important}
-  #trust h2{font-size:clamp(25px,6.5vw,32px)!important;line-height:1.08!important;margin:11px 0 8px!important;letter-spacing:-.035em!important}
-  #trust .trust-intro>p{font-size:13px!important;line-height:1.42!important;margin:0!important}
-  #trust .trust-list{grid-template-columns:minmax(0,1fr)!important;gap:7px!important;margin-top:13px!important}
-  #trust .trust-list>.trust-item{display:flex!important;align-items:center!important;padding:10px 11px!important;gap:10px!important;border:1px solid #e4e4e4!important;border-radius:13px!important;background:#fff!important}
-  #trust .trust-icon{flex:0 0 34px!important;width:34px!important;height:34px!important;border-radius:10px!important}
-  #trust .trust-icon svg{width:20px!important;height:20px!important}
-  #trust .trust-copy h3{font-size:14px!important;line-height:1.2!important;margin:0 0 3px!important;letter-spacing:-.01em!important}
-  #trust .trust-copy p{font-size:12px!important;line-height:1.34!important;margin:0!important}
-  #trust .trust-disclosure{margin-top:11px!important;padding:9px 11px!important;font-size:11px!important;line-height:1.35!important;border-radius:10px!important}
-}
-</style><style id="unitails-mobile-section-boundaries">
-@media(max-width:800px){
-  /* Keep natural page scrolling, but make adjacent sections read as separate chapters. */
-  main>section#services{padding-bottom:32px!important;margin-bottom:0!important}
-  main>section#services .grid{margin-bottom:0!important}
-  main>section#services .grid>.tile:last-child{margin-bottom:0!important}
-  main>section.trust#trust{margin-top:30px!important;scroll-margin-top:calc(100px + env(safe-area-inset-top, 0px))!important}
-  main>section#faq,main>section#get-involved{scroll-margin-top:calc(100px + env(safe-area-inset-top, 0px))!important}
-}
-</style><style id="unitails-refined-mobile-menu-control">
-@media(max-width:800px){
- /* Compact close control, familiar from mobile navigation drawers. */
- body>header .menu-toggle[aria-expanded="true"]{
-   width:48px!important;min-width:48px!important;max-width:48px!important;
-   height:48px!important;min-height:48px!important;
-   padding:0!important;border:1.5px solid #202020!important;
-   border-radius:50%!important;background:#fff!important;
-   display:inline-flex!important;align-items:center!important;justify-content:center!important;
-   flex:0 0 48px!important;
- }
- body>header .menu-toggle[aria-expanded="true"] .menu-close-glyph{
-   font-size:26px!important;font-weight:400!important;line-height:1!important;
-   transform:none!important;
- }
-}
-</style>
-<style id="unitails-hero-high-contrast">
-/* High-contrast typography, scoped exclusively to homepage hero. */
-.hero .unitails-hero-copy{min-width:0}
-.hero h1.unitails-hero-heading{font-family:'DM Sans',Arial,sans-serif!important;font-size:clamp(44px,5.6vw,78px)!important;font-weight:800!important;line-height:1.06!important;letter-spacing:-.065em!important;color:#101010!important;margin:16px 0 20px!important}
-.hero .unitails-hero-heading .hero-line{display:block}
-.hero .unitails-hero-heading .hero-line-white{margin-top:.12em}
-.hero .unitails-hero-heading .hero-line-white>span{display:inline-block!important;visibility:visible!important;opacity:1!important;background:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;-webkit-text-stroke:2px #20382E!important;paint-order:stroke fill;text-shadow:1px 2px 0 #20382E!important;padding:0!important;border:0!important;border-radius:0!important;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.hero .unitails-hero-description{font-size:clamp(16px,1.45vw,19px)!important;line-height:1.55!important;max-width:520px!important;color:#343434!important;margin:0 0 12px!important}
-.hero .unitails-prelaunch-note{font-size:13px!important;line-height:1.5!important;max-width:520px!important;margin:20px 0 0!important}
-@media(max-width:700px){.hero h1.unitails-hero-heading{font-size:clamp(39px,9.6vw,58px)!important;line-height:1.07!important;letter-spacing:-.06em!important;margin:12px 0 17px!important}.hero .unitails-hero-description{font-size:16px!important;line-height:1.5!important}}
-@media(max-width:360px){.hero h1.unitails-hero-heading{font-size:36px!important}}
-</style>
-
-<style id="unitails-hero-second-line-fix">
-/* Separate text node avoids inherited span styling in iOS Safari. */
-.hero .unitails-hero-copy>.unitails-hero-second-line{display:block!important;position:relative!important;visibility:visible!important;opacity:1!important;overflow:visible!important;max-height:none!important;height:auto!important;width:100%!important;min-height:1.1em!important;font-family:'DM Sans',Arial,sans-serif!important;font-size:clamp(44px,5.6vw,78px)!important;font-weight:800!important;line-height:1.12!important;letter-spacing:-.065em!important;color:#fff!important;-webkit-text-fill-color:#fff!important;-webkit-text-stroke:1px #151515!important;text-shadow:0 1px 0 #151515!important;background:transparent!important;margin:-10px 0 20px!important;padding:0!important}
-@media(max-width:700px){.hero .unitails-hero-copy>.unitails-hero-second-line{font-size:clamp(39px,9.6vw,58px)!important;letter-spacing:-.06em!important;margin:-5px 0 18px!important}}
-@media(max-width:360px){.hero .unitails-hero-copy>.unitails-hero-second-line{font-size:36px!important}}
-</style>
-
-<style id="unitails-happy-pets-visible">
-/* Keep both lines in the same heading; explicit mobile-safe visibility. */
-.hero h1.unitails-hero-heading .unitails-happy-pets{display:block!important;position:static!important;visibility:visible!important;opacity:1!important;color:#fff!important;-webkit-text-fill-color:#fff!important;-webkit-text-stroke:0!important;text-shadow:1px 1px 0 #20382E,-1px -1px 0 #20382E!important;line-height:1.12!important;height:auto!important;max-height:none!important;overflow:visible!important;transform:none!important;clip:auto!important}
-.hero h1.unitails-hero-heading br{display:none!important}
-</style>
-
-<style id="unitails-ivory-editorial-hero-design">
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&display=swap');
-/* Retain the current photograph, copy, button destinations and layout. */
-.hero{background:#F7F5EF!important;color:#20382E!important}
-.hero h1.unitails-hero-heading{font-family:'DM Sans',Arial,sans-serif!important;font-weight:600!important;letter-spacing:-.055em!important;color:#20382E!important;-webkit-text-fill-color:#20382E!important}
-.hero h1.unitails-hero-heading .unitails-happy-pets{display:block!important;font-family:'Playfair Display',Georgia,serif!important;font-style:italic!important;font-weight:500!important;letter-spacing:-.045em!important;line-height:1.12!important;color:#FF806B!important;-webkit-text-fill-color:#FF806B!important;-webkit-text-stroke:0!important;text-shadow:none!important;opacity:1!important;visibility:visible!important}
-.hero .kicker{background:#FCE2EB!important;color:#20382E!important;border:1px solid #F6C6D7!important;box-shadow:none!important}
-.hero .unitails-hero-description,.hero .unitails-prelaunch-note{color:#3F3B3D!important}
-.hero .hero-paths .hero-path-primary{background:#FF806B!important;color:#fff!important;border-color:#FF806B!important}
-.hero .hero-paths a:not(.hero-path-primary){background:transparent!important;color:#20382E!important;border-color:#20382E!important}
-.hero .hero-art{background:#F7F5EF!important;box-shadow:none!important}
-@media(max-width:800px){.hero h1.unitails-hero-heading{font-size:clamp(39px,9.3vw,56px)!important;line-height:1.06!important}.hero h1.unitails-hero-heading .unitails-happy-pets{font-size:1.08em!important}}
-</style>
-
-<style id="unitails-photo-clean-rounded-frame">
-/* Restore a natural, clean photo frame without irregular clipping or fades. */
-.hero>.hero-art{border-radius:22px!important;overflow:hidden!important;-webkit-mask-image:none!important;mask-image:none!important;background:transparent!important;box-shadow:none!important}
-.hero>.hero-art>.hero-photo{border-radius:0!important;filter:none!important}
-@media(max-width:800px){.hero>.hero-art{border-radius:20px!important}}
-</style>
-
-
-
-<style id="unitails-bold-creative-startup-hero-v1">
-/* Homepage-only creative startup treatment. Preserve the original lower sections. */
-main#home>.hero{position:relative!important;isolation:isolate!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;gap:0!important;grid-template-columns:none!important;min-height:clamp(590px,75vh,790px)!important;margin:12px 3% 0!important;padding:clamp(66px,8vw,112px) clamp(20px,5vw,72px)!important;border-radius:28px!important;background:#FF806B!important;color:#20382E!important;box-shadow:none!important}
-main#home>.hero .unitails-hero-copy{position:relative!important;z-index:2!important;display:flex!important;flex-direction:column!important;align-items:center!important;width:100%!important;max-width:1060px!important;margin:auto!important}
-main#home>.hero .kicker{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:fit-content!important;max-width:100%!important;background:#F7F5EF!important;color:#20382E!important;border:1px solid #20382E!important;border-radius:999px!important;box-shadow:none!important;padding:9px 17px!important;font-size:clamp(10px,1vw,12px)!important;letter-spacing:.09em!important}
-main#home>.hero h1.unitails-hero-heading{font-family:'DM Sans',Arial,sans-serif!important;font-size:clamp(58px,9.2vw,146px)!important;font-weight:800!important;letter-spacing:-.085em!important;line-height:.99!important;margin:clamp(25px,4vw,52px) 0 24px!important;color:#20382E!important;-webkit-text-fill-color:#20382E!important;text-align:center!important}
-main#home>.hero h1.unitails-hero-heading .unitails-happy-pets{display:block!important;font-family:'Playfair Display',Georgia,serif!important;font-size:.94em!important;font-style:italic!important;font-weight:500!important;letter-spacing:-.075em!important;line-height:1.17!important;color:#F7F5EF!important;-webkit-text-fill-color:#F7F5EF!important;-webkit-text-stroke:0!important;text-shadow:none!important;opacity:1!important;visibility:visible!important}
-main#home>.hero .unitails-hero-description{max-width:600px!important;margin:0 auto 16px!important;font-size:clamp(16px,1.65vw,19px)!important;font-weight:500!important;line-height:1.55!important;color:#20382E!important;text-align:center!important}
-main#home>.hero .unitails-prelaunch-note{max-width:590px!important;margin:0 auto 26px!important;font-size:12px!important;line-height:1.5!important;color:#20382E!important;text-align:center!important}
-main#home>.hero .hero-paths{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:center!important;gap:12px!important;margin:0!important;width:auto!important}
-main#home>.hero .hero-paths a{display:inline-flex!important;justify-content:center!important;align-items:center!important;gap:18px!important;min-height:55px!important;padding:15px 25px!important;border-radius:999px!important;box-shadow:none!important;font-weight:800!important;line-height:1.2!important;white-space:nowrap!important}
-main#home>.hero .hero-paths a.hero-path-primary{background:#20382E!important;color:#F7F5EF!important;border:2px solid #20382E!important}
-main#home>.hero .hero-paths a:not(.hero-path-primary){background:#F7F5EF!important;color:#20382E!important;border:2px solid #F7F5EF!important}
-main#home>.hero .unitails-hero-accent{position:absolute!important;inset:0!important;z-index:0!important;pointer-events:none!important;overflow:hidden!important}
-main#home>.hero .unitails-accent-orbit{position:absolute!important;width:clamp(190px,25vw,370px)!important;height:clamp(190px,25vw,370px)!important;right:-8%!important;top:-28%!important;border:clamp(30px,5vw,70px) solid #E6EDB9!important;border-radius:50%!important;transform:rotate(-20deg)!important;opacity:.95!important}
-main#home>.hero .unitails-accent-paw{position:absolute!important;left:4%!important;bottom:7%!important;color:#E6EDB9!important;font-family:Georgia,serif!important;font-size:clamp(40px,6vw,90px)!important;line-height:1!important;transform:rotate(-20deg)!important}
-@media(max-width:800px){main#home>.hero{min-height:0!important;margin:8px 12px 0!important;padding:70px 20px 65px!important;border-radius:24px!important}main#home>.hero h1.unitails-hero-heading{font-size:clamp(45px,10.5vw,78px)!important;letter-spacing:-.075em!important;margin:28px 0 20px!important;line-height:1.04!important}main#home>.hero h1.unitails-hero-heading .unitails-happy-pets{font-size:1em!important;line-height:1.17!important}main#home>.hero .unitails-hero-description{font-size:16px!important;max-width:350px!important}main#home>.hero .unitails-prelaunch-note{max-width:340px!important;font-size:11px!important;margin-bottom:22px!important}main#home>.hero .hero-paths{display:flex!important;flex-direction:column!important;width:100%!important;max-width:330px!important;gap:10px!important}main#home>.hero .hero-paths a{width:100%!important;min-height:52px!important;padding:13px 19px!important}main#home>.hero .unitails-accent-orbit{width:160px!important;height:160px!important;right:-75px!important;top:-85px!important;border-width:30px!important}main#home>.hero .unitails-accent-paw{left:7%!important;bottom:3%!important;font-size:38px!important;opacity:.65!important}}
-@media(prefers-reduced-motion:reduce){main#home>.hero .unitails-hero-accent{animation:none!important}}
-</style>
-
-<style id="unitails-illustrated-identity-v2">
-/* A restrained custom illustration system: student cap, whiskers, animal tail and paw trail. */
-main#home>.hero{min-height:clamp(630px,82vh,860px)!important}
-main#home>.hero .unitails-hero-copy{max-width:1000px!important}
-main#home>.hero .unitails-hero-illustrations{position:absolute!important;inset:0!important;z-index:1!important;overflow:hidden!important;pointer-events:none!important}
-main#home>.hero .ut-doodle{position:absolute!important;display:block!important;height:auto!important;filter:none!important;transition:transform .4s ease!important}
-main#home>.hero .ut-cap{width:clamp(100px,13vw,190px)!important;top:7%!important;left:6%!important;transform:rotate(-14deg)!important}
-main#home>.hero .ut-whiskers{width:clamp(105px,14vw,190px)!important;top:17%!important;right:5%!important;transform:rotate(13deg)!important}
-main#home>.hero .ut-tail{width:clamp(145px,19vw,245px)!important;bottom:-8%!important;right:3%!important;transform:rotate(17deg)!important}
-main#home>.hero .ut-paws{width:clamp(90px,10vw,145px)!important;bottom:12%!important;left:8%!important;transform:rotate(-13deg)!important;opacity:.9!important}
-main#home>.hero h1.unitails-hero-heading{position:relative!important;z-index:2!important;text-wrap:balance!important}
-main#home>.hero .unitails-hero-description{position:relative!important;z-index:2!important}
-@media(min-width:801px) and (max-width:1100px){main#home>.hero .ut-cap{top:5%!important;left:3%!important}main#home>.hero .ut-whiskers{right:2%!important;top:10%!important}main#home>.hero .ut-paws{bottom:6%!important;left:3%!important}main#home>.hero .ut-tail{right:-4%!important}}
-@media(max-width:800px){main#home>.hero{min-height:0!important;padding:85px 20px 78px!important}main#home>.hero .ut-cap{width:76px!important;top:13px!important;left:13px!important;transform:rotate(-15deg)!important}main#home>.hero .ut-whiskers{width:78px!important;top:38px!important;right:7px!important;transform:rotate(12deg)!important}main#home>.hero .ut-tail{width:115px!important;bottom:-41px!important;right:-30px!important;transform:rotate(25deg)!important}main#home>.hero .ut-paws{width:73px!important;bottom:12px!important;left:12px!important;opacity:.75!important}main#home>.hero .kicker{position:relative!important;z-index:2!important;max-width:calc(100% - 64px)!important;font-size:9px!important}main#home>.hero h1.unitails-hero-heading{font-size:clamp(42px,10.1vw,66px)!important}}
-@media(max-width:370px){main#home>.hero .ut-whiskers{width:61px!important;right:1px!important}main#home>.hero .ut-cap{width:62px!important;left:3px!important}main#home>.hero .ut-paws{width:55px!important}}
-@media(prefers-reduced-motion:reduce){main#home>.hero .ut-doodle{transition:none!important}}
-</style>
-
-<style id="unitails-first-screen-fit-v3">
-/* Fit the entire hero within the first viewport without clipping its CTAs. */
-main#home>.hero{box-sizing:border-box!important;min-height:0!important;height:auto!important;margin-top:8px!important;padding:clamp(28px,4vh,46px) clamp(18px,4vw,56px)!important;gap:0!important}
-main#home>.hero .unitails-hero-copy{margin:0 auto!important}
-main#home>.hero h1.unitails-hero-heading{font-size:clamp(48px,min(7.4vw,10vh),104px)!important;margin:clamp(14px,2.5vh,28px) 0 clamp(10px,1.8vh,18px)!important;line-height:.96!important}
-main#home>.hero .unitails-hero-description{font-size:clamp(14px,1.4vw,17px)!important;line-height:1.4!important;margin-bottom:10px!important}
-main#home>.hero .unitails-prelaunch-note{margin-bottom:clamp(12px,2vh,19px)!important;line-height:1.4!important}
-main#home>.hero .hero-paths a{min-height:46px!important;padding:11px 22px!important}
-main#home>.hero .ut-cap{width:clamp(75px,10vw,130px)!important;top:5%!important}
-main#home>.hero .ut-whiskers{width:clamp(80px,11vw,135px)!important;top:11%!important}
-main#home>.hero .ut-tail{width:clamp(110px,15vw,180px)!important}
-main#home>.hero .ut-paws{width:clamp(75px,8vw,110px)!important;bottom:7%!important}
-@media(min-width:801px) and (min-height:610px){main#home>.hero{min-height:calc(100svh - 115px)!important;max-height:calc(100svh - 95px)!important}}
-@media(max-width:800px){main#home>.hero{min-height:0!important;height:auto!important;max-height:none!important;margin:6px 10px 0!important;padding:clamp(42px,6vh,62px) 16px clamp(38px,5vh,52px)!important;border-radius:22px!important}main#home>.hero h1.unitails-hero-heading{font-size:clamp(38px,9vw,60px)!important;margin:clamp(15px,2vh,23px) 0 13px!important;line-height:1!important}main#home>.hero .unitails-hero-description{font-size:14px!important;line-height:1.4!important;margin-bottom:9px!important}main#home>.hero .unitails-prelaunch-note{font-size:10px!important;line-height:1.4!important;margin-bottom:14px!important}main#home>.hero .hero-paths{gap:8px!important}main#home>.hero .hero-paths a{min-height:44px!important;padding:10px 16px!important;font-size:13px!important}main#home>.hero .ut-cap{width:56px!important;top:7px!important;left:9px!important}main#home>.hero .ut-whiskers{width:59px!important;top:16px!important;right:4px!important}main#home>.hero .ut-tail{width:88px!important;bottom:-35px!important;right:-25px!important}main#home>.hero .ut-paws{width:55px!important;bottom:8px!important;left:8px!important}}
-@media(max-width:800px) and (max-height:740px){main#home>.hero{padding-top:34px!important;padding-bottom:31px!important}main#home>.hero h1.unitails-hero-heading{font-size:clamp(35px,8.4vw,49px)!important;margin:12px 0 9px!important}main#home>.hero .unitails-hero-description{font-size:13px!important}main#home>.hero .unitails-prelaunch-note{margin-bottom:10px!important}}
-</style>
-
-<style id="unitails-macbook-viewport-fit-v4">
-/* Compact first-screen hero, respecting the actual browser viewport and header. */
-@media(min-width:801px){
-main#home>.hero{height:calc(100svh - 150px)!important;min-height:500px!important;max-height:720px!important;box-sizing:border-box!important;padding:clamp(16px,2.6vh,30px) clamp(22px,4vw,54px)!important;display:flex!important;justify-content:center!important}
-main#home>.hero .unitails-hero-copy{margin:0 auto!important}
-main#home>.hero h1.unitails-hero-heading{font-size:clamp(53px,min(6.8vw,9vh),99px)!important;margin:clamp(9px,1.6vh,17px) 0 clamp(6px,1.2vh,12px)!important}
-main#home>.hero .unitails-hero-description{margin-bottom:6px!important;line-height:1.35!important}
-main#home>.hero .unitails-prelaunch-note{margin-bottom:12px!important}
-main#home>.hero .ut-cap{top:8%!important;left:10%!important}
-main#home>.hero .ut-whiskers{top:12%!important;right:9%!important}
-main#home>.hero .ut-paws{bottom:8%!important;left:9%!important}
-main#home>.hero .ut-tail{bottom:-8%!important;right:7%!important}
-}
-@media(min-width:801px) and (max-height:750px){
-main#home>.hero{height:calc(100svh - 135px)!important;min-height:420px!important;padding:12px 30px!important}
-main#home>.hero h1.unitails-hero-heading{font-size:clamp(49px,min(6.5vw,8vh),82px)!important;margin:8px 0 6px!important}
-main#home>.hero .kicker{padding:6px 13px!important}
-main#home>.hero .unitails-hero-description{font-size:14px!important;line-height:1.3!important;margin-bottom:4px!important}
-main#home>.hero .unitails-prelaunch-note{font-size:10px!important;margin-bottom:8px!important}
-main#home>.hero .hero-paths a{min-height:42px!important;padding:9px 18px!important}
-main#home>.hero .ut-cap{width:90px!important}
-main#home>.hero .ut-whiskers{width:94px!important}
-main#home>.hero .ut-tail{width:125px!important}
-main#home>.hero .ut-paws{width:78px!important}
-}
-</style>
-
-<style id="unitails-reduce-pink-negative-space-v5">
-/* Content-led hero: pink is a compact statement panel, not a full-height empty canvas. */
-@media(min-width:801px){
-main#home>.hero{height:auto!important;min-height:0!important;max-height:none!important;margin:10px 3% 0!important;padding:clamp(36px,4.5vw,66px) clamp(28px,5vw,70px)!important;border-radius:25px!important}
-main#home>.hero .unitails-hero-copy{max-width:900px!important}
-main#home>.hero h1.unitails-hero-heading{font-size:clamp(60px,7vw,106px)!important;margin:18px 0 12px!important;line-height:.98!important}
-main#home>.hero .unitails-hero-description{font-size:16px!important;line-height:1.42!important;margin-bottom:8px!important}
-main#home>.hero .unitails-prelaunch-note{margin-bottom:16px!important}
-main#home>.hero .ut-cap{top:11%!important;left:5%!important;width:clamp(75px,9vw,122px)!important}
-main#home>.hero .ut-whiskers{top:15%!important;right:5%!important;width:clamp(75px,9vw,122px)!important}
-main#home>.hero .ut-paws{bottom:9%!important;left:5%!important;width:clamp(64px,7vw,94px)!important}
-main#home>.hero .ut-tail{bottom:-15%!important;right:3%!important;width:clamp(100px,12vw,156px)!important}
-}
-@media(min-width:801px) and (max-height:750px){main#home>.hero{padding:25px 44px!important}main#home>.hero h1.unitails-hero-heading{font-size:clamp(54px,6.1vw,83px)!important;margin:10px 0 7px!important}main#home>.hero .unitails-prelaunch-note{margin-bottom:9px!important}}
-
-</style>
-
-<style id="unitails-restore-original-illustrated-mobile-v6">
-/* Restore the illustrated pink mobile hero from before the screen-fit reductions. */
-@media(max-width:800px){
-main#home>.hero{height:auto!important;min-height:0!important;max-height:none!important;margin:8px 12px 0!important;padding:85px 20px 78px!important;border-radius:24px!important}
-main#home>.hero h1.unitails-hero-heading{font-size:clamp(42px,10.1vw,66px)!important;line-height:1.04!important;margin:28px 0 20px!important;letter-spacing:-.075em!important}
-main#home>.hero h1.unitails-hero-heading .unitails-happy-pets{font-size:1em!important;line-height:1.17!important}
-main#home>.hero .unitails-hero-description{font-size:16px!important;line-height:1.55!important;margin-bottom:16px!important;max-width:350px!important}
-main#home>.hero .unitails-prelaunch-note{font-size:11px!important;line-height:1.5!important;margin-bottom:22px!important;max-width:340px!important}
-main#home>.hero .hero-paths{gap:10px!important;width:100%!important;max-width:330px!important}
-main#home>.hero .hero-paths a{min-height:52px!important;padding:13px 19px!important;font-size:inherit!important}
-main#home>.hero .kicker{padding:9px 17px!important;font-size:9px!important}
-main#home>.hero .ut-cap{width:76px!important;top:13px!important;left:13px!important}
-main#home>.hero .ut-whiskers{width:78px!important;top:38px!important;right:7px!important}
-main#home>.hero .ut-tail{width:115px!important;bottom:-41px!important;right:-30px!important}
-main#home>.hero .ut-paws{width:73px!important;bottom:12px!important;left:12px!important;opacity:.75!important}
-}
-@media(max-width:370px){main#home>.hero .ut-cap{width:62px!important;left:3px!important}main#home>.hero .ut-whiskers{width:61px!important;right:1px!important}main#home>.hero .ut-paws{width:55px!important}}
-</style>
-
-<style id="unitails-navigation-polish-v1">
-/* Higher-contrast, refined navigation; no changes to links or mobile menu behaviour. */
-@media(min-width:801px){
-body>header #primary-nav{display:flex!important;align-items:center!important;gap:clamp(4px,.65vw,11px)!important;padding:5px!important;background:#F7F5EF!important;border:1px solid #CAD8C5!important;border-radius:999px!important;box-shadow:0 2px 12px rgba(23,23,23,.035)!important}
-body>header #primary-nav>a:not(.mobile-section-link){display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:40px!important;padding:10px clamp(11px,1.15vw,18px)!important;border-radius:999px!important;font-family:'DM Sans',Arial,sans-serif!important;font-size:clamp(12px,.95vw,14px)!important;font-weight:800!important;letter-spacing:-.015em!important;line-height:1.1!important;color:#20382E!important;text-decoration:none!important;white-space:nowrap!important;transition:background .2s ease,color .2s ease,transform .2s ease!important}
-body>header #primary-nav>a:not(.mobile-section-link):hover{background:#FF806B!important;color:#fff!important;transform:translateY(-1px)!important}
-body>header #primary-nav>a:not(.mobile-section-link):focus-visible{outline:3px solid #20382E!important;outline-offset:2px!important}
-body>header #primary-nav>a[href="#owners"]{background:#20382E!important;color:#fff!important}
-body>header #primary-nav>a[href="#owners"]:hover{background:#FF806B!important;color:#fff!important}
-}
-@media(max-width:800px){
-body>header #primary-nav.is-open{background:#F7F5EF!important;border:1px solid #CAD8C5!important;border-radius:18px!important;padding:9px!important;box-shadow:0 12px 28px rgba(23,23,23,.08)!important}
-body>header #primary-nav.is-open a{font-weight:750!important;color:#20382E!important;border-radius:10px!important;border-bottom:1px solid #DFE8D9!important;padding:13px 15px!important}
-body>header #primary-nav.is-open a:hover,body>header #primary-nav.is-open a:focus-visible{background:#DFE8D9!important;color:#20382E!important}
-body>header #primary-nav.is-open a[href="#owners"]{background:#FF806B!important;color:#fff!important;border-bottom-color:transparent!important}
-}
-@media(prefers-reduced-motion:reduce){body>header #primary-nav>a{transition:none!important}}
-</style>
-
-<style id="unitails-navigation-unified-v2">
-/* Four equal-weight navigation items, visually cohesive and clearly interactive. */
-@media(min-width:801px){
-body>header #primary-nav{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;gap:clamp(7px,.85vw,13px)!important;border-radius:0!important}
-body>header #primary-nav>a:not(.mobile-section-link),body>header #primary-nav>a[href="#owners"]{box-sizing:border-box!important;min-height:44px!important;padding:11px clamp(13px,1.2vw,19px)!important;background:#DFE8D9!important;color:#20382E!important;border:1px solid #CAD8C5!important;border-radius:13px!important;box-shadow:0 2px 0 rgba(23,23,23,.045)!important;font-weight:800!important;letter-spacing:-.01em!important;transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease!important}
-body>header #primary-nav>a:not(.mobile-section-link):hover,body>header #primary-nav>a[href="#owners"]:hover{background:#FF806B!important;border-color:#FF806B!important;color:#fff!important;transform:translateY(-2px)!important}
-body>header #primary-nav>a:not(.mobile-section-link):focus-visible{outline:3px solid #20382E!important;outline-offset:3px!important}
-}
-@media(max-width:800px){
-body>header #primary-nav.is-open a,body>header #primary-nav.is-open a[href="#owners"]{background:#DFE8D9!important;color:#20382E!important;border:1px solid #CAD8C5!important;border-radius:12px!important;margin:4px 0!important;padding:13px 15px!important;font-weight:800!important}
-body>header #primary-nav.is-open a:hover,body>header #primary-nav.is-open a:focus-visible{background:#FF806B!important;color:#fff!important;border-color:#FF806B!important}
-}
-</style>
-
-
-<style id="unitails-mobile-menu-size-only-v4">
-/* Mobile open-menu sizing only. Preserve colours, borders, layout and all other elements. */
-@media(max-width:800px){
-body>header #primary-nav.is-open{gap:0!important;padding:7px!important}
-body>header #primary-nav.is-open a,body>header #primary-nav.is-open a[href="#owners"]{min-height:0!important;padding:9px 12px!important;margin:3px 0!important;font-size:14px!important;line-height:1.2!important}
-}
-</style>
-
-<style id="unitails-mobile-menu-editorial-v5">
-/* Mobile-only contemporary editorial navigation: soft rounded tiles and compact rhythm. */
-@media(max-width:800px){
-body>header #primary-nav.is-open{box-sizing:border-box!important;gap:7px!important;padding:12px!important;border-radius:22px!important}
-body>header #primary-nav.is-open a,body>header #primary-nav.is-open a[href="#owners"]{box-sizing:border-box!important;display:flex!important;align-items:center!important;min-height:46px!important;margin:0!important;padding:11px 16px!important;border-radius:14px!important;font-size:15px!important;line-height:1.2!important;letter-spacing:-.02em!important}
-}
-</style>
-</head>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--ink:#222222;--accent:#B91C5C;--paper:#FCFAF7;--soft:#F9E9EF;--line:#E8E2DF;--muted:#595454}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 Manrope,Arial,sans-serif}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button,a,summary{ -webkit-tap-highlight-color:transparent}button{cursor:pointer}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:4px}header{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px max(5vw,20px);background:var(--paper);border-bottom:1px solid var(--line)}.logo{display:flex;align-items:center;gap:8px}.brand-mark{width:46px;height:46px;object-fit:contain}.wordmark{font-size:25px;font-weight:800;letter-spacing:-1.5px}.wordmark span{color:var(--accent)}nav{display:flex;gap:28px;align-items:center;font-size:13px;font-weight:700}nav a:hover{color:var(--accent)}.mobile-section-link,.menu-toggle{display:none}main{max-width:1600px;margin:auto}.hero{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);align-items:center;padding:clamp(32px,5vw,72px) 5%}.kicker{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);margin-bottom:14px}h1,h2,h3,p{margin:0}h1{font-size:clamp(48px,6.4vw,98px);font-weight:800;line-height:1.02;letter-spacing:-.075em;margin-bottom:24px}.unitails-happy-pets{color:var(--accent)}h2{font-size:clamp(30px,4vw,52px);font-weight:800;letter-spacing:-.055em;line-height:1.12;margin-bottom:18px}h3{font-size:23px;line-height:1.25;letter-spacing:-.04em;margin-bottom:10px}p{color:var(--muted)}.unitails-hero-description{font-size:clamp(17px,1.5vw,21px);max-width:480px}.unitails-prelaunch-note{font-size:12px;margin-top:16px;max-width:480px}.journey-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}.journey-choices a,button{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--accent);color:white;border:1px solid var(--accent);border-radius:12px;padding:14px 18px;font-size:14px;font-weight:700;min-height:48px;transition:background .18s,transform .18s}.journey-choices a:not(.hero-path-primary){background:transparent;color:var(--ink);border-color:#A9A2A0}.journey-text small,.journey-text>span{display:none}.journey-arrow{font-size:19px}.journey-choices a:hover,button:hover{transform:translateY(-2px)}.marketplace-hero-photo{position:relative;margin:0;aspect-ratio:1.08;border-radius:28px;overflow:hidden;background:var(--soft)}.marketplace-hero-photo img{width:100%;height:100%;object-fit:cover;display:block}.marketplace-hero-photo figcaption{position:absolute;bottom:16px;left:16px;background:var(--paper);border-radius:30px;padding:8px 14px;font-size:12px;font-weight:700}section{padding:clamp(48px,6vw,90px) 5%}.center{text-align:center;max-width:760px;margin:0 auto 32px}.grid,.split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.split{grid-template-columns:repeat(2,minmax(0,1fr))}.tile,.panel{min-width:0}.tile img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;display:block;margin-bottom:18px}#about .tile{border-top:1px solid var(--line);padding-top:24px}.emoji{font-size:28px;margin-bottom:12px}.emoji svg{width:32px;height:32px}.soft,.trust{background:var(--soft)}.panel{background:var(--paper);padding:clamp(22px,3vw,40px);border-radius:22px}.panel h2{font-size:clamp(28px,3vw,40px)}.steps{padding-left:22px;margin:24px 0;color:var(--muted)}.steps li{padding:5px 0}.trust-intro{max-width:760px;margin-bottom:30px}.trust-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.trust-item{border-top:1px solid #C9AAB6;padding-top:20px}.trust-icon svg{width:30px;height:30px;color:var(--accent)}.trust-disclosure{font-size:13px;margin-top:24px}details.tile{padding:20px 0;border-bottom:1px solid var(--line)}summary{cursor:pointer}details p{margin-top:12px}.bottom-cta{background:var(--ink);color:white}.bottom-cta p{color:#E5E0DF}.bottom-cta .kicker{color:#F5C3D5}.actions{display:flex;gap:12px;flex-wrap:wrap}.btn-white{background:white;color:var(--ink);border-color:white}footer{padding:30px 5%;display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap;font-size:12px;color:var(--muted)}dialog{border:1px solid var(--line);border-radius:20px;padding:32px;width:min(92vw,480px);max-height:90vh;overflow:auto;background:var(--paper);color:var(--ink)}dialog::backdrop{background:#2228}dialog h2{padding-right:25px}dialog label{display:block;margin-top:12px;font-size:13px;font-weight:700}dialog input,dialog textarea{width:100%;border:1px solid #A9A2A0;border-radius:8px;background:white;padding:10px}dialog .close{position:absolute;right:12px;top:12px;padding:8px;min-height:0;background:transparent;color:var(--ink);border:0}dialog .notice{font-size:12px;padding:12px;background:var(--soft);margin:16px 0}.success{display:none;margin-top:12px;font-size:13px}.mobile-home-return{display:none}
+@media(max-width:800px){header{padding:10px 20px}.brand-mark{width:38px;height:38px}.menu-toggle{display:flex;background:transparent;color:var(--ink);border:1px solid var(--line);min-height:42px;padding:8px 14px}nav{display:none;position:absolute;top:100%;right:20px;left:20px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 12px 32px #2221}nav.is-open{display:grid;gap:0}nav a{padding:10px}.mobile-section-link{display:block}.hero{grid-template-columns:1fr;padding:32px 20px;gap:24px}h1{font-size:clamp(46px,11vw,72px);margin-bottom:16px}.journey-choices{grid-template-columns:1fr;margin-top:20px}.marketplace-hero-photo{aspect-ratio:1.5;border-radius:20px}section{padding:44px 20px}.grid,.split,.trust-list{grid-template-columns:1fr;gap:24px}.center{text-align:left;margin-bottom:24px}.tile img{aspect-ratio:1.6}.bottom-cta .actions{justify-content:flex-start!important}footer{padding:24px 20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+</style></head>
 <body>
-<header><a class="logo" href="#home" aria-label="UniTails home"><span class="brand-logo-layers" role="img" aria-label="UniTails original pink paw logo with gently opening and closing toes"><img class="brand-logo-original brand-logo-base" src="UniTails%20Pink%20Paw%20Logo.png" alt="" decoding="async"><img class="brand-logo-original brand-logo-flex" src="UniTails%20Pink%20Paw%20Logo.png" alt="" aria-hidden="true" decoding="async"></span></a><nav id="primary-nav" aria-label="Main navigation"><a class="mobile-section-link" href="#home">Home</a><a href="#students">For Students</a><a href="#owners">For Pet Owners</a><a href="#about">Why UniTails?</a><a href="#services">Our Services</a><a class="mobile-section-link" href="#trust">Safety and Responsibility</a><a class="mobile-section-link" href="#faq">FAQs</a><a class="mobile-section-link" href="#get-involved">Get Involved</a></nav><button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="primary-nav" aria-expanded="false" onclick="toggleMenu(this)">Menu ☰</button></header>
+<header><a class="logo" href="#home" aria-label="UniTails home"><img src="UniTails%20Pink%20Paw%20Logo.png" alt="UniTails" class="brand-mark"><span class="wordmark">UniTails<span>.</span></span></a><nav id="primary-nav" aria-label="Main navigation"><a class="mobile-section-link" href="#home">Home</a><a href="#students">For Students</a><a href="#owners">For Pet Owners</a><a href="#about">Why UniTails?</a><a href="#services">Our Services</a><a class="mobile-section-link" href="#trust">Safety and Responsibility</a><a class="mobile-section-link" href="#faq">FAQs</a><a class="mobile-section-link" href="#get-involved">Get Involved</a></nav><button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="primary-nav" aria-expanded="false" onclick="toggleMenu(this)">Menu ☰</button></header>
 
-<a class="mobile-home-return" href="#home" aria-label="Back to homepage" title="Back to top"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7"/><path d="M6.5 10v9h11v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+
 <main id="home">
-<div class="hero"><div class="unitails-hero-copy"><div class="kicker">Coming soon to Fulham &amp; Parsons Green, London</div><h1 class="unitails-hero-heading">Good people.<br><span class="unitails-happy-pets">Happy pets.</span></h1><p class="unitails-hero-description">Connecting local pet owners with university students for flexible, thoughtful pet care.</p><p class="unitails-prelaunch-note"><strong>Pre-launch:</strong> Explore our concept. Bookings, registration and carer verification are not yet available.</p><div class="hero-paths journey-choices" aria-label="Choose your UniTails journey"><a class="hero-path-primary" href="#owners"><span class="journey-text"><small>FOR PET OWNERS</small><strong>I need pet care</strong><span>Explore local care options</span></span><span class="journey-arrow" aria-hidden="true">↗</span></a><a href="#students"><span class="journey-text"><small>FOR STUDENTS</small><strong>I’m a student</strong><span>Explore flexible work</span></span><span class="journey-arrow" aria-hidden="true">↗</span></a></div></div><div class="unitails-hero-accent unitails-hero-illustrations" aria-hidden="true">
-<svg class="ut-doodle ut-cap" viewBox="0 0 220 160" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 63 111 24l90 39-90 41L20 63Z" fill="#E6EDB9" stroke="#20382E" stroke-width="5" stroke-linejoin="round"/><path d="m111 104-49-22v34c26 19 70 21 100 0V82l-51 22Z" fill="#F7F5EF" stroke="#20382E" stroke-width="5" stroke-linejoin="round"/><path d="M111 63 201 63v48" stroke="#20382E" stroke-width="4.5" stroke-linecap="round"/><path d="M201 110q-10 9-7 22h14q3-13-7-22Z" fill="#E6EDB9" stroke="#20382E" stroke-width="4" stroke-linejoin="round"/><path d="M35 27 41 13M17 40 5 34M182 23l10-11" stroke="#F7F5EF" stroke-width="5" stroke-linecap="round"/></svg>
-<svg class="ut-doodle ut-whiskers" viewBox="0 0 200 146" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M62 42 42 13 37 56M138 42l20-29 5 43" stroke="#20382E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M78 67q22-12 44 0l-22 17-22-17Z" fill="#20382E"/><path d="M100 84v12m0 0q-14 18-28 1m28-1q14 18 28 1" stroke="#20382E" stroke-width="4.5" stroke-linecap="round"/><path d="M76 79 15 59M76 93 9 93M77 107l-55 20M124 79l61-20M124 93l67 0M123 107l55 20" stroke="#F7F5EF" stroke-width="4.5" stroke-linecap="round"/><path d="M60 63q8-8 17-4M123 59q9-4 17 4" stroke="#20382E" stroke-width="4" stroke-linecap="round"/><circle cx="55" cy="94" r="5" fill="#E6EDB9"/><circle cx="145" cy="94" r="5" fill="#E6EDB9"/></svg>
-<svg class="ut-doodle ut-tail" viewBox="0 0 250 210" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 186C5 137 27 65 89 50c58-14 105 34 90 82-12 39-62 51-91 21-22-23-14-52 10-65" stroke="#20382E" stroke-width="40" stroke-linecap="round"/><path d="M22 186C5 137 27 65 89 50c58-14 105 34 90 82-12 39-62 51-91 21-22-23-14-52 10-65" stroke="#E6EDB9" stroke-width="32" stroke-linecap="round"/><path d="M22 186C5 137 27 65 89 50c58-14 105 34 90 82-12 39-62 51-91 21-22-23-14-52 10-65" stroke="#F7F5EF" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 13" opacity=".8"/></svg>
-<svg class="ut-doodle ut-paws" viewBox="0 0 176 90" fill="none" xmlns="http://www.w3.org/2000/svg"><g transform="rotate(-19 46 48)"><path d="M28 57c-1-12 11-20 19-20s21 8 19 20c-1 11-10 15-19 11-10 4-18 0-19-11Z" fill="#20382E"/><ellipse cx="23" cy="33" rx="7" ry="10" fill="#20382E"/><ellipse cx="43" cy="23" rx="7" ry="10" fill="#20382E"/><ellipse cx="63" cy="29" rx="7" ry="10" fill="#20382E"/><ellipse cx="75" cy="44" rx="6" ry="9" fill="#20382E"/></g><g transform="translate(90 -12) rotate(14 46 48) scale(.68)"><path d="M28 57c-1-12 11-20 19-20s21 8 19 20c-1 11-10 15-19 11-10 4-18 0-19-11Z" fill="#E6EDB9" stroke="#20382E" stroke-width="3"/><ellipse cx="23" cy="33" rx="7" ry="10" fill="#E6EDB9" stroke="#20382E" stroke-width="3"/><ellipse cx="43" cy="23" rx="7" ry="10" fill="#E6EDB9" stroke="#20382E" stroke-width="3"/><ellipse cx="63" cy="29" rx="7" ry="10" fill="#E6EDB9" stroke="#20382E" stroke-width="3"/><ellipse cx="75" cy="44" rx="6" ry="9" fill="#E6EDB9" stroke="#20382E" stroke-width="3"/></g></svg>
-</div><figure class="marketplace-hero-photo"><img src="505018a630c1cfc0aaa58329fdab2ac0.jpg" alt="Dog walking" fetchpriority="high"><figcaption>Local care. Real companionship.</figcaption></figure></div>
+<div class="hero"><div class="unitails-hero-copy"><div class="kicker">Coming soon to Fulham &amp; Parsons Green, London</div><h1 class="unitails-hero-heading">Good people.<br><span class="unitails-happy-pets">Happy pets.</span></h1><p class="unitails-hero-description">Connecting local pet owners with university students for flexible, thoughtful pet care.</p><p class="unitails-prelaunch-note"><strong>Pre-launch:</strong> Explore our concept. Bookings, registration and carer verification are not yet available.</p><div class="hero-paths journey-choices" aria-label="Choose your UniTails journey"><a class="hero-path-primary" href="#owners"><span class="journey-text"><small>FOR PET OWNERS</small><strong>Find pet care</strong><span>Explore local care options</span></span><span class="journey-arrow" aria-hidden="true">↗</span></a><a href="#students"><span class="journey-text"><small>FOR STUDENTS</small><strong>Become a carer</strong><span>Explore flexible work</span></span><span class="journey-arrow" aria-hidden="true">↗</span></a></div></div><figure class="marketplace-hero-photo"><img src="505018a630c1cfc0aaa58329fdab2ac0.jpg" alt="Dog walking" fetchpriority="high"><figcaption>Local care. Real companionship.</figcaption></figure></div>
 
 <section id="about"><div class="center"><div class="kicker">Why UniTails?</div><h2>Student work, pet care and community in one place.</h2></div><div class="grid"><article class="tile"><div class="emoji">🎓</div><h3>Student employment</h3><p>Paid, flexible opportunities designed around lectures, exams and deadlines. Students choose their availability, services and rates.</p></article><article class="tile"><div class="emoji">🐾</div><h3>Pet care</h3><p>Planned dog walking, pet sitting and home visits for owners looking for a suitable local carer.</p></article><article class="tile community-pink"><div class="emoji" aria-label="Colourful house"><svg class="community-house-icon" viewBox="0 0 64 64" role="img" aria-label="Colourful house" xmlns="http://www.w3.org/2000/svg"><path d="M7 30 32 9l25 21" fill="none" stroke="#fff4db" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 30 32 10l23 20v27H9Z" fill="#ffdc5e" stroke="#202020" stroke-width="2.5" stroke-linejoin="round"/><path d="M4 31 32 6l28 25-5 6-23-21L9 37Z" fill="#4c85e9" stroke="#202020" stroke-width="2" stroke-linejoin="round"/><rect x="26" y="37" width="13" height="20" rx="2" fill="#a960c6" stroke="#202020" stroke-width="2"/><rect x="13" y="36" width="10" height="11" rx="1" fill="#7de2ee" stroke="#202020" stroke-width="2"/><path d="M18 36v11M13 41.5h10" stroke="#fff" stroke-width="1.5"/><circle cx="36" cy="48" r="1.5" fill="#fff"/><path d="M46 17V9h8v16" fill="#78c987" stroke="#202020" stroke-width="2"/></svg></div><h3>Local community</h3><p>Connecting students and neighbours, starting in Fulham and Parsons Green before potential expansion.</p></article></div></section>
-<section class="soft" id="how"><div class="mobile-how-intro"><div class="center"><div class="kicker">How it works</div><h2>How UniTails works for you.</h2></div><div class="mobile-how-choices"><a href="#students"><span aria-hidden="true">🎓</span>I’m a student<span aria-hidden="true">→</span></a><a href="#owners"><span aria-hidden="true">🐾</span>I’m a pet owner<span aria-hidden="true">→</span></a></div></div><div class="split"><article class="panel" id="students"><div class="kicker">For university students</div><h2>Earn around your timetable.</h2><p>Looking for part-time work that fits your studies? Register your interest in future local pet-care opportunities.</p><ol class="steps"><li>Build a profile with your university and pet-care experience.</li><li>Choose the animals and services you're comfortable with.</li><li>Set availability around lectures, exams and other commitments.</li><li>Once launched and approved, manage requests and track earnings.</li></ol><button class="btn-pink" onclick="openForm('student')">Student Interest Form</button></article><article class="panel" id="owners"><div class="kicker">For pet owners</div><h2>Meet a local student carer.</h2><p>Discover a future service designed to help you find pet care that fits your routine.</p><ol class="steps"><li>Create a pet-owner profile and add your pets.</li><li>Search approved carers by animal, service and availability.</li><li>Review experience and request suitable bookings.</li><li>Communicate through UniTails when the marketplace launches.</li></ol><button onclick="openForm('owner')">Pet Owner Interest Form</button></article></div></section>
+<section class="soft" id="how"><div class="center"><div class="kicker">Two ways to get involved</div><h2>Made for your everyday.</h2></div><div class="split"><article class="panel" id="students"><div class="kicker">For university students</div><h2>Earn around your timetable.</h2><p>Looking for part-time work that fits your studies? Register your interest in future local pet-care opportunities.</p><ol class="steps"><li>Build a profile with your university and pet-care experience.</li><li>Choose the animals and services you're comfortable with.</li><li>Set availability around lectures, exams and other commitments.</li><li>Once launched and approved, manage requests and track earnings.</li></ol><button class="btn-pink" onclick="openForm('student')">Student Interest Form</button></article><article class="panel" id="owners"><div class="kicker">For pet owners</div><h2>Meet a local student carer.</h2><p>Discover a future service designed to help you find pet care that fits your routine.</p><ol class="steps"><li>Create a pet-owner profile and add your pets.</li><li>Search approved carers by animal, service and availability.</li><li>Review experience and request suitable bookings.</li><li>Communicate through UniTails when the marketplace launches.</li></ol><button onclick="openForm('owner')">Pet Owner Interest Form</button></article></div></section>
 <section id="services"><div class="center"><div class="kicker">OUR SERVICES</div><h2>Care for every kind of companion.</h2><p>From daily dog walks to thoughtful home visits, discover flexible pet-care services designed around your pet’s needs.</p></div><div class="grid"><article class="tile"><img class="dog-walking-photo" src="505018a630c1cfc0aaa58329fdab2ac0.jpg" alt="Dog walking service photograph" loading="lazy" decoding="async"><h3>Dog walking</h3><p>Local walks and companionship, planned around the dog's routine.</p></article><article class="tile"><img class="pet-sitting-photo" src="a30faca8e2c980fe4e882008a8aea0c6.jpg" alt="Fluffy grey cat licking its nose against a bright orange background" loading="lazy" decoding="async"><h3>Pet sitting</h3><p>Care for cats, rabbits and other animals, subject to carer suitability.</p></article><article class="tile home-visits-pink"><img class="home-visits-photo" src="./IMG_2584.jpeg?v=20261114-2" alt="Black cat resting in bed with a mug in warm sunlight" loading="lazy" decoding="async"><h3>Home visits</h3><p>Feeding, check-ins and routine support for pets in their familiar environment.</p></article></div></section>
 <section class="trust" id="trust" aria-labelledby="trust-title"><div class="trust-intro"><div class="kicker">Safety and responsibility</div><h2 id="trust-title">Their safety. Our priority.</h2><p>Responsible pet care starts with the right people, clear expectations and appropriate safeguards. Here's what UniTails plans to put in place before bookings begin.</p></div><div class="trust-list"><div class="trust-item"><span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><div class="trust-copy"><h3>Identity &amp; student verification</h3><p>Planned checks of identity, age eligibility and university enrolment.</p></div></div><div class="trust-item"><span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="17" cy="7" r="1"/><circle cx="19" cy="11" r="1"/><path d="M12 12c-2 0-3 4-5 5-1.5 1.5-.5 4 2 4 1.5 0 2-1 3-1s1.5 1 3 1c2.5 0 3.5-2.5 2-4-2-1-3-5-5-5Z"/></svg></span><div class="trust-copy"><h3>Experience &amp; suitability</h3><p>Planned review of relevant animal-care experience and suitability for each service.</p></div></div><div class="trust-item"><span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="M9 12h6M12 9v6"/></svg></span><div class="trust-copy"><h3>Animal welfare &amp; protection</h3><p>Developing safety procedures and addressing insurance and applicable legal requirements.</p></div></div></div><p class="trust-disclosure"><strong>Pre-launch information:</strong> These safeguards are planned and have not yet been implemented. UniTails is not currently accepting bookings or verifying carers.</p></section>
 <section id="faq"><div class="center"><div class="kicker">Frequently asked questions</div><h2>Quick answers.</h2></div><div style="max-width:760px;margin:auto"><details class="tile"><summary><strong>Who can apply to become a UniTails carer?</strong></summary><p>The proposed marketplace is for university students aged 18 or over. Eligibility and checks will be defined before onboarding opens.</p></details><details class="tile"><summary><strong>Can students choose their hours?</strong></summary><p>Yes, flexible availability around studies is a central planned feature of UniTails.</p></details><details class="tile"><summary><strong>Can I book a pet carer now?</strong></summary><p>No. UniTails is currently a pre-launch concept. You can preview the interest forms, but bookings are not active.</p></details><details class="tile"><summary><strong>Where will UniTails start?</strong></summary><p>The initial proposed service area is Fulham and Parsons Green in Southwest London.</p></details></div></section>
@@ -958,270 +122,20 @@ body>header #primary-nav.is-open a,body>header #primary-nav.is-open a[href="#own
 </main><footer><span><strong>UniTails</strong> — flexible work for students, personalised care for pets.<br>Proposed launch: Fulham &amp; Parsons Green, London.</span><span>Concept website · No live bookings or registrations<br><a href="mailto:nadiialabai94@gmail.com">Email UniTails</a></span><span>© 2026 UniTails · Privacy and terms to be prepared before launch</span></footer>
 <dialog id="signup" aria-labelledby="formtitle"><button class="close modal-close" type="button" onclick="document.getElementById('signup').close()" aria-label="Close form"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="formtitle" style="font-size:32px">Join the waitlist</h2><p id="formdesc"></p><form id="interest"><label for="name">Your name</label><input id="name" required maxlength="80" autocomplete="name"><label for="email">Email address</label><input id="email" type="email" required autocomplete="email"><label for="area">Your area</label><input id="area" placeholder="e.g. Fulham" required maxlength="100"><label for="details" id="detailslabel">Tell us a little more (optional)</label><textarea id="details" maxlength="500"></textarea><div class="notice"><strong>Demo only.</strong> This form validates inputs but does not send, save or register anyone. Use fictional information for testing.</div><button type="submit" class="btn-pink">Preview Registration</button></form><div id="success" class="success" role="status">✓ Form validated. No details have been saved or submitted.</div></dialog>
 <script>function openForm(type){document.getElementById('formtitle').textContent=type==='student'?'Student interest form':'Pet owner interest form';document.getElementById('formdesc').textContent=type==='student'?'Preview how students will express interest in flexible pet-care work.':'Preview how local pet owners will express interest in UniTails.';document.getElementById('detailslabel').textContent=type==='student'?'University and relevant pet-care experience (optional)':'Animals and care requirements (optional)';document.getElementById('interest').reset();document.getElementById('success').style.display='none';document.getElementById('signup').showModal()}document.getElementById('interest').addEventListener('submit',function(e){e.preventDefault();document.getElementById('success').style.display='block'});</script>
-<script>function toggleMenu(button){const nav=document.getElementById("primary-nav");const open=nav.classList.toggle("is-open");button.setAttribute("aria-expanded",String(open));button.innerHTML=open?'<span class="menu-close-glyph" aria-hidden="true">×</span>':"Menu ☰";button.setAttribute("aria-label",open?"Close menu":"Open menu");}document.querySelectorAll("#primary-nav a").forEach(a=>a.addEventListener("click",()=>{const nav=document.getElementById("primary-nav");nav.classList.remove("is-open");const btn=document.querySelector(".menu-toggle");btn.setAttribute("aria-expanded","false");btn.textContent="Menu ☰";}));</script><script>
-/* Dismiss the expanded mobile navigation as soon as the page starts scrolling. */
-(function(){let lastY=window.scrollY;function closeOnScroll(){if(window.matchMedia('(max-width:800px)').matches)return;const nav=document.getElementById('primary-nav');if(!nav||!nav.classList.contains('is-open')){lastY=window.scrollY;return;}if(Math.abs(window.scrollY-lastY)>1){nav.classList.remove('is-open');const btn=document.querySelector('.menu-toggle');if(btn){btn.setAttribute('aria-expanded','false');btn.textContent='Menu ☰';}}lastY=window.scrollY;}window.addEventListener('scroll',closeOnScroll,{passive:true});})();
-</script><script id="unitails-mobile-menu-outside-dismiss">
-(function(){
- const nav=document.getElementById('primary-nav');
- const header=document.querySelector('body>header');
- const toggle=document.querySelector('.menu-toggle');
- if(!nav||!header||!toggle)return;
- function closeMenu(){
-  if(!nav.classList.contains('is-open'))return;
-  nav.classList.remove('is-open');
-  toggle.setAttribute('aria-expanded','false');
-  toggle.setAttribute('aria-label','Open menu');
-  toggle.textContent='Menu ☰';
- }
- document.addEventListener('pointerdown',function(event){
-  if(window.innerWidth>800||!nav.classList.contains('is-open'))return;
-  if(!header.contains(event.target)){closeMenu();event.preventDefault();}
- },true);
- document.addEventListener('keydown',function(event){
-  if(event.key==='Escape'&&nav.classList.contains('is-open')){closeMenu();toggle.focus();}
- });
- document.addEventListener('touchmove',function(event){
-  if(window.innerWidth<=800&&nav.classList.contains('is-open')&&!header.contains(event.target))closeMenu();
- },{passive:true});
-})();
-</script><script id="unitails-mobile-home-return-script">(function(){const btn=document.querySelector('.mobile-home-return');if(!btn)return;function update(){btn.classList.toggle('is-visible',window.innerWidth<=800&&window.scrollY>260)}window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update,{passive:true});btn.addEventListener('click',function(){const nav=document.getElementById('primary-nav');if(nav)nav.classList.remove('is-open');const toggle=document.querySelector('.menu-toggle');if(toggle){toggle.setAttribute('aria-expanded','false');toggle.textContent='Menu ☰'}});update()})();</script>
-
-<script id="unitails-audience-nav-scroll">
-(function(){
-  const links=document.querySelectorAll('#primary-nav a[href="#students"],#primary-nav a[href="#owners"]');
-  links.forEach(link=>link.addEventListener('click',function(e){
-    const mobile=window.matchMedia('(max-width:800px)').matches;
-    const target=document.querySelector(this.getAttribute('href'));
-    if(!target)return;
-    e.preventDefault();
-    const header=document.querySelector('body>header');
-    const desktopHeader=header?header.getBoundingClientRect().height:0;
-    const offset=mobile?112:desktopHeader+20;
-    const top=Math.max(0,window.scrollY+target.getBoundingClientRect().top-offset);
-    window.scrollTo({top,behavior:'smooth'});
-    history.replaceState(null,'',this.getAttribute('href'));
-  }));
-})();
-</script>
-<script id="unitails-audience-view-routing">
-(function(){
- function apply(hash){
-  if(window.matchMedia('(max-width:800px)').matches){document.body.classList.remove('unitails-student-view','unitails-owner-view');return;}
-  document.body.classList.toggle('unitails-student-view',hash==='#students');
-  document.body.classList.toggle('unitails-owner-view',hash==='#owners');
- }
- document.querySelectorAll('a[href="#students"],a[href="#owners"],a[href="#how"]').forEach(a=>{
-  a.addEventListener('click',()=>apply(a.getAttribute('href')));
- });
- window.addEventListener('hashchange',()=>apply(location.hash));
- apply(location.hash);
-})();
-</script>
 
 
 
 
 
 
-<script id="unitails-desktop-services-centered-navigation">
-(function(){
- document.addEventListener('click',function(e){
-  if(window.matchMedia('(max-width:800px)').matches)return;
-  const link=e.target.closest('#primary-nav a[href="#services"]');if(!link)return;
-  const section=document.getElementById('services');if(!section)return;
-  e.preventDefault();e.stopImmediatePropagation();
-  const header=document.querySelector('body>header');
-  const headerHeight=header?header.getBoundingClientRect().height:0;
-  const available=window.innerHeight-headerHeight;
-  const contentHeight=section.getBoundingClientRect().height;
-  const extra=Math.max(12,(available-contentHeight)/2);
-  window.scrollTo({top:Math.max(0,window.scrollY+section.getBoundingClientRect().top-headerHeight-extra),behavior:'smooth'});
-  history.pushState(null,'','#services');
- },true);
-})();
-</script>
-<style id="unitails-trust-section-boundary">
-@media(max-width:800px){
-  /* The safety section begins immediately below the fixed navigation. */
-  main#home>section#trust.trust{margin-top:0!important;scroll-margin-top:80px!important}
-}
-</style>
-<script id="unitails-trust-anchor-alignment">
-(function(){
-  function alignTrust(){
-    if(window.innerWidth>800)return;
-    const section=document.getElementById('trust');
-    const header=document.querySelector('body>header');
-    if(!section||!header)return;
-    const top=window.scrollY+section.getBoundingClientRect().top-header.getBoundingClientRect().bottom;
-    window.scrollTo({top:Math.max(0,top),behavior:'instant'});
-  }
-  document.querySelectorAll('a[href="#trust"]').forEach(function(link){
-    link.addEventListener('click',function(){
-      requestAnimationFrame(function(){requestAnimationFrame(alignTrust)});
-    });
-  });
-  window.addEventListener('hashchange',function(){if(location.hash==='#trust')requestAnimationFrame(alignTrust)});
-  if(location.hash==='#trust')window.addEventListener('load',alignTrust,{once:true});
-})();
-</script><style id="unitails-consistent-mobile-anchor-spacing">
-@media(max-width:800px){
-  html{scroll-padding-top:80px!important}
-  main#home>section[id], main#home #students,main#home #owners{scroll-margin-top:80px!important}
-}
-</style>
 
 
-<script id="unitails-consistent-mobile-section-navigation">
-(function(){
- const breakpoint=window.matchMedia('(max-width:800px)');
- const ids=new Set(['home','about','how','students','owners','services','trust','faq','get-involved']);
- function align(id,behavior){
-   if(!breakpoint.matches||!ids.has(id))return;
-   const section=document.getElementById(id);
-   if(!section)return;
-   const header=document.querySelector('body>header');
-   const headerBottom=header?header.getBoundingClientRect().bottom:0;
-   const targetTop=window.scrollY+section.getBoundingClientRect().top-headerBottom;
-   window.scrollTo({top:Math.max(0,Math.round(targetTop)),behavior:behavior||'auto'});
- }
- function closeMenu(){
-   const nav=document.getElementById('primary-nav');
-   const toggle=document.querySelector('.menu-toggle');
-   if(nav)nav.classList.remove('is-open');
-   if(toggle){toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open menu');toggle.textContent='Menu ☰';}
- }
- document.addEventListener('click',function(event){
-   if(!breakpoint.matches)return;
-   const link=event.target.closest('a[href^="#"]');
-   if(!link)return;
-   const id=link.getAttribute('href').slice(1);
-   if(!ids.has(id))return;
-   event.preventDefault();
-   event.stopImmediatePropagation();
-   closeMenu();
-   if(location.hash!=='#'+id)history.pushState(null,'','#'+id);
-   requestAnimationFrame(function(){align(id,'smooth')});
- },true);
- function alignFromHash(){
-   const id=location.hash.slice(1);
-   if(ids.has(id))requestAnimationFrame(function(){align(id,'auto')});
- }
- window.addEventListener('popstate',alignFromHash);
- window.addEventListener('hashchange',alignFromHash);
- window.addEventListener('load',alignFromHash,{once:true});
-})();
-</script><style id="unitails-botanical-coral-palette">
-:root{--ut-pink:#FF806B;--ut-ink:#20382E;--ut-muted:#4B5D52;--ut-line:#D9E2D5;--ut-butter:#E6EDB9;--ut-ivory:#F7F5EF}
-body{background:#F7F5EF!important;color:#20382E!important}
-body>header{background:#F7F5EF!important;border-color:#D9E2D5!important}
-main#home>.hero{background:#DFE8D9!important;color:#20382E!important}
-main#home>.hero h1.unitails-hero-heading .unitails-happy-pets{color:#365C48!important;-webkit-text-fill-color:#365C48!important}
-main#home>.hero .hero-paths a.hero-path-primary{background:#FF806B!important;color:#20382E!important;border-color:#20382E!important}
-main#home>.hero .hero-paths a:not(.hero-path-primary){background:#F7F5EF!important;color:#20382E!important;border-color:#20382E!important}
-main#home>.hero .ut-doodle [stroke="#F7F5EF"]{stroke:#365C48}
-.audience-pathways,.soft{background:#F7F5EF!important}
-#how #students,#how #owners{background:#fff!important}
-.trust{background:#DFE8D9!important}
-footer,.bottom-cta{background:#20382E!important;color:#F7F5EF!important}
-footer a{color:#F7F5EF!important}
-body>header #primary-nav a:hover,body>header #primary-nav a:focus-visible{color:#20382E!important}
-.logo .brand-logo-original,#how .choice-heading-logo{filter:hue-rotate(35deg) saturate(.78)!important}
-button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:#365C48!important}
-</style>
-<style id="unitails-expressive-journey-2027">
-:root{--journey-ink:#26223E;--journey-paper:#FFF9F0;--journey-lilac:#DCD5FF;--journey-orange:#FF916C;--journey-lime:#E4F58B}
-body,body>header{background:var(--journey-paper)!important;color:var(--journey-ink)!important}
-body>header{border-color:#E5DCD5!important}
-main#home>.hero{background:var(--journey-lilac)!important;color:var(--journey-ink)!important}
-main#home>.hero h1.unitails-hero-heading{color:var(--journey-ink)!important;-webkit-text-fill-color:var(--journey-ink)!important}
-main#home>.hero h1.unitails-hero-heading .unitails-happy-pets{color:#5340A2!important;-webkit-text-fill-color:#5340A2!important}
-main#home>.hero .unitails-hero-description,main#home>.hero .unitails-prelaunch-note{color:var(--journey-ink)!important}
-main#home>.hero .journey-choices{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:min(100%,680px)!important;max-width:680px!important;gap:12px!important}
-main#home>.hero .journey-choices a{display:flex!important;justify-content:space-between!important;align-items:center!important;text-align:left!important;white-space:normal!important;border-radius:22px!important;padding:20px!important;min-height:118px!important;color:var(--journey-ink)!important;border:1px solid var(--journey-ink)!important;box-shadow:0 4px 0 var(--journey-ink)!important;transition:transform .18s,box-shadow .18s!important}
-main#home>.hero .journey-choices a.hero-path-primary{background:var(--journey-orange)!important}
-main#home>.hero .journey-choices a:not(.hero-path-primary){background:var(--journey-lime)!important}
-.journey-text{display:flex;flex-direction:column;gap:5px;min-width:0}
-.journey-text small{font-size:10px;letter-spacing:.09em;font-weight:800}
-.journey-text strong{font-size:clamp(22px,2.5vw,32px);letter-spacing:-.045em;line-height:1.1}
-.journey-text>span{font-size:13px;font-weight:500}
-.journey-arrow{font-size:26px;flex:none}
-main#home>.hero .journey-choices a:hover{transform:translateY(-3px)!important;box-shadow:0 7px 0 var(--journey-ink)!important}
-#how #students{background:var(--journey-lime)!important;color:var(--journey-ink)!important}
-#how #owners{background:#FFE0D1!important;color:var(--journey-ink)!important}
-#how #students>.kicker,#how #owners>.kicker{background:var(--journey-paper)!important;color:var(--journey-ink)!important}
-#how #students button,#how #owners button{background:var(--journey-ink)!important;color:white!important;border-color:var(--journey-ink)!important}
-#how #students h2,#how #owners h2{color:var(--journey-ink)!important}
-.trust{background:var(--journey-lilac)!important}
-footer,.bottom-cta{background:var(--journey-ink)!important;color:var(--journey-paper)!important}
-footer a{color:var(--journey-paper)!important}
-body>header #primary-nav a[href="#owners"]{background:var(--journey-orange)!important;color:var(--journey-ink)!important}
-body>header #primary-nav a[href="#students"]{background:var(--journey-lime)!important;color:var(--journey-ink)!important}
-body>header #primary-nav a{border-color:#D8D0E8!important}
-main#home>.hero .ut-doodle [fill="#E6EDB9"]{fill:var(--journey-lime)}
-main#home>.hero .ut-doodle [stroke="#E6EDB9"]{stroke:var(--journey-lime)}
-main#home>.hero .ut-doodle [fill="#20382E"]{fill:var(--journey-ink)}
-main#home>.hero .ut-doodle [stroke="#20382E"]{stroke:var(--journey-ink)}
-@media(max-width:800px){main#home>.hero .journey-choices{grid-template-columns:1fr!important;max-width:360px!important;gap:10px!important}main#home>.hero .journey-choices a{min-height:86px!important;padding:13px 16px!important;border-radius:17px!important}.journey-text strong{font-size:24px}.journey-text>span{font-size:12px}}
-@media(prefers-reduced-motion:reduce){main#home>.hero .journey-choices a{transition:none!important;transform:none!important}}
-</style><style id="unitails-minimal-editorial">
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
-:root{--minimal-paper:#FAF9F6;--minimal-ink:#29252E;--minimal-accent:#DED3F5;--minimal-line:#E5E0E8}
-body,body>header{background:var(--minimal-paper)!important;color:var(--minimal-ink)!important}
-body,body button,body input,body textarea,body select,body nav a,body h1,body h2,body h3{font-family:Manrope,Arial,sans-serif!important}
-body h2,body h3{letter-spacing:-.045em!important;font-weight:700!important}
-body p{font-weight:400!important}
-main#home>.hero{background:#EEE8F8!important;min-height:clamp(470px,65vh,640px)!important;padding:64px 24px!important;color:var(--minimal-ink)!important}
-main#home>.hero h1.unitails-hero-heading,main#home>.hero h1.unitails-hero-heading .unitails-happy-pets{font-family:Manrope,Arial,sans-serif!important;font-size:clamp(48px,7.2vw,100px)!important;font-style:normal!important;font-weight:800!important;letter-spacing:-.065em!important;line-height:1.04!important;color:var(--minimal-ink)!important;-webkit-text-fill-color:var(--minimal-ink)!important}
-main#home>.hero h1.unitails-hero-heading .unitails-happy-pets{font-size:1em!important;color:#69538D!important;-webkit-text-fill-color:#69538D!important}
-main#home>.hero .unitails-hero-illustrations{display:none!important}
-main#home>.hero .kicker{background:transparent!important;border:0!important;color:#69538D!important}
-main#home>.hero .journey-choices{max-width:580px!important;gap:12px!important}
-main#home>.hero .journey-choices a{min-height:64px!important;padding:15px 20px!important;border-radius:14px!important;box-shadow:none!important;border:1px solid var(--minimal-ink)!important}
-main#home>.hero .journey-choices a.hero-path-primary{background:var(--minimal-ink)!important;color:#fff!important}
-main#home>.hero .journey-choices a:not(.hero-path-primary){background:#fff!important;color:var(--minimal-ink)!important}
-.journey-text small,.journey-text>span{display:none!important}
-.journey-text strong{font-size:17px!important;letter-spacing:-.02em!important}
-.journey-arrow{font-size:20px!important}
-main#home>.hero .journey-choices a:hover{box-shadow:none!important;transform:translateY(-2px)!important}
-body>header #primary-nav,body>header #primary-nav.is-open{background:var(--minimal-paper)!important;border-color:var(--minimal-line)!important;box-shadow:none!important}
-body>header #primary-nav a,body>header #primary-nav a[href="#owners"],body>header #primary-nav a[href="#students"]{background:transparent!important;color:var(--minimal-ink)!important;border-color:transparent!important;box-shadow:none!important;font-weight:600!important}
-body>header #primary-nav a:hover,body>header #primary-nav a:focus-visible{background:var(--minimal-accent)!important;color:var(--minimal-ink)!important}
-#how #students,#how #owners{background:#fff!important;border-color:var(--minimal-line)!important;color:var(--minimal-ink)!important;box-shadow:none!important}
-#how #students>.kicker,#how #owners>.kicker,#services>.center>.kicker,#about .grid .tile.community-pink .emoji{background:var(--minimal-accent)!important;color:var(--minimal-ink)!important}
-#how #students button,#how #owners button,.bottom-cta button{background:var(--minimal-ink)!important;color:white!important;border-color:var(--minimal-ink)!important}
-.trust{background:#EEE8F8!important;color:var(--minimal-ink)!important}
-footer,.bottom-cta{background:var(--minimal-ink)!important;color:white!important}
-.bottom-cta .actions>button,.bottom-cta .actions>button.btn-white{background:white!important;color:var(--minimal-ink)!important;border-color:white!important}
-.logo .brand-logo-original,#how .choice-heading-logo{filter:none!important}
-@media(max-width:800px){main#home>.hero{min-height:0!important;padding:42px 20px!important}main#home>.hero h1.unitails-hero-heading{font-size:clamp(40px,9.5vw,60px)!important}main#home>.hero .journey-choices{max-width:330px!important}main#home>.hero .journey-choices a{min-height:52px!important;padding:13px 16px!important}}
-</style><style id="unitails-marketplace-benchmark">
-:root{--ut-pink:#C52268;--ut-ink:#222222;--ut-muted:#595959;--ut-line:#E5E5E5;--ut-ivory:#FFFFFF;--ut-butter:#FFF2F7}
-body,body>header{background:white!important;color:#222!important}
-body>header{border-color:#e5e5e5!important}
-body h1,body h2,body h3,body button,body nav a,body{font-family:Manrope,Arial,sans-serif!important}
-main#home>.hero{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:center!important;gap:clamp(24px,5vw,70px)!important;background:#fff!important;max-width:1320px!important;margin:auto!important;padding:48px clamp(24px,5vw,70px)!important;min-height:0!important;text-align:left!important;overflow:visible!important}
-main#home>.hero .unitails-hero-copy{position:relative!important;width:100%!important;max-width:none!important;text-align:left!important;margin:0!important;transform:none!important}
-main#home>.hero h1.unitails-hero-heading{font-size:clamp(44px,5.5vw,80px)!important;line-height:1.06!important;letter-spacing:-.06em!important;text-align:left!important}
-main#home>.hero h1.unitails-hero-heading .unitails-happy-pets{color:#C52268!important;-webkit-text-fill-color:#C52268!important}
-main#home>.hero .unitails-hero-description,main#home>.hero .unitails-prelaunch-note{margin-left:0!important;text-align:left!important;color:#595959!important}
-main#home>.hero .kicker{color:#595959!important;padding-left:0!important;text-align:left!important}
-main#home>.hero .journey-choices{margin-left:0!important;max-width:100%!important;gap:10px!important}
-main#home>.hero .journey-choices a{min-height:54px!important;border-radius:12px!important;padding:14px!important;box-shadow:none!important}
-main#home>.hero .journey-choices a.hero-path-primary{background:#C52268!important;border-color:#C52268!important;color:white!important}
-main#home>.hero .journey-choices a:not(.hero-path-primary){background:white!important;border-color:#222!important;color:#222!important}
-.journey-text strong{font-size:15px!important}
-.marketplace-hero-photo{position:relative!important;display:block!important;margin:0!important;width:100%!important;overflow:hidden;border-radius:24px;background:#f5f5f5;aspect-ratio:1.1}
-.marketplace-hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
-.marketplace-hero-photo figcaption{position:absolute;bottom:16px;left:16px;background:white;color:#222;padding:9px 14px;border-radius:30px;font-size:12px;font-weight:700}
-#about,#services,#faq,.audience-pathways{background:#fff!important}
-#how,.trust{background:#F7F7F7!important}
-#how #students,#how #owners,#about .tile,#services .tile{background:white!important;border:1px solid #e5e5e5!important;box-shadow:none!important;border-radius:20px!important}
-#how #students>.kicker,#how #owners>.kicker,#services>.center>.kicker,#about .grid .tile.community-pink .emoji{background:#FFF2F7!important;color:#9F1C53!important}
-#how #students button,#how #owners button{background:#C52268!important;border-color:#C52268!important;color:white!important}
-footer,.bottom-cta{background:#222!important;color:white!important}
-body>header #primary-nav,body>header #primary-nav.is-open{background:white!important}
-body>header #primary-nav a:hover{background:#FFF2F7!important}
-@media(max-width:800px){main#home>.hero{grid-template-columns:1fr!important;gap:24px!important;padding:28px 20px!important}main#home>.hero h1.unitails-hero-heading{font-size:clamp(42px,10vw,60px)!important}main#home>.hero .journey-choices{grid-template-columns:1fr!important;max-width:none!important}.marketplace-hero-photo{aspect-ratio:1.6;border-radius:18px}}
-</style></body></html>
+
+
+
+
+
+
+
+
+<script>function toggleMenu(b){const n=document.getElementById('primary-nav');const open=n.classList.toggle('is-open');b.setAttribute('aria-expanded',String(open));b.textContent=open?'Close ×':'Menu ☰';b.setAttribute('aria-label',open?'Close menu':'Open menu')}const nav=document.getElementById('primary-nav'),menu=document.querySelector('.menu-toggle');function closeMenu(){if(nav.classList.contains('is-open'))toggleMenu(menu)}nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});document.addEventListener('click',e=>{if(!e.target.closest('header'))closeMenu()});</script></body></html>
