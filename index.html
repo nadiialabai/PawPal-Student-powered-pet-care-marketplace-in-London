@@ -82,7 +82,7 @@ details.tile[open]{border-color:#A8D5C2}details.tile p{color:#333!important}summ
 footer{background:#A8D5C2;color:#164C43;border:0;margin:0 3% 20px;border-radius:22px;padding:30px 4%}footer a{color:#164C43}
 dialog{border:2px solid #164C43;border-radius:24px;background:#fff;color:#164C43;max-height:90vh;overflow:auto}dialog::backdrop{background:#000a}
 input,textarea,select{background:#fff;border:2px solid #b8b8b8;color:#164C43}input:focus,textarea:focus{border-color:#A8D5C2}.notice,.success{background:#DFE8D9;color:#164C43;border-left:4px solid #A8D5C2}.close{background:#fff;color:#164C43;border:2px solid #164C43;padding:7px 12px}
-@media(max-width:950px){header{flex-wrap:wrap}.menu-toggle{display:inline-flex;align-items:center;justify-content:center;margin-left:auto}header>button:not(.menu-toggle){display:none}nav{display:none;width:100%;order:4;flex-direction:column;align-items:stretch;margin:0;padding:12px 0;border-top:1px solid #ddd;gap:0}nav.is-open{display:flex}nav a{padding:14px 8px;border-bottom:1px solid #eee;font-size:15px}}
+@media(max-width:900px){header{flex-wrap:wrap}.menu-toggle{display:inline-flex;align-items:center;justify-content:center;margin-left:auto}header>button:not(.menu-toggle){display:none}nav{display:none;width:100%;order:4;flex-direction:column;align-items:stretch;margin:0;padding:12px 0;border-top:1px solid #ddd;gap:0}nav.is-open{display:flex}nav a{padding:14px 8px;border-bottom:1px solid #eee;font-size:15px}}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding:30px 22px;margin:10px 12px 0}.hero h1{font-size:clamp(38px,10vw,56px)}.hero-art{min-height:270px}.grid,.split,.trust-list{grid-template-columns:1fr}.actions{flex-direction:column;align-items:stretch}.actions button{width:100%}section{padding:48px 20px}.trust{padding:38px 22px;margin:0 12px}.bottom-cta{margin:0 12px 24px}footer{margin:0 12px 14px}.panel{padding:24px!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button,.btn{transition:none}}
 .pet-sitting-photo{display:block;width:100%;height:210px;object-fit:cover;object-position:center 38%;border-radius:16px;background:#ff914d}.tile:has(.pet-sitting-photo){overflow:hidden}\n.dog-walking-photo{display:block;width:100%;height:210px;object-fit:cover;object-position:center;border-radius:16px}.tile:has(.dog-walking-photo){overflow:hidden}\n/* Fit the longer UniTails wordmark inside the existing paw logo. */
@@ -236,7 +236,7 @@ footer{background:#A8D5C2;color:#164C43;margin:0 3% 20px;border-radius:26px}.not
 #services>.grid>.tile>img.home-visits-photo{display:block!important;flex:none!important;width:100%!important;height:210px!important;min-height:210px!important;max-height:210px!important;object-fit:cover!important;object-position:center!important;border-radius:16px}
 
 /* Mobile navigation: compact header and menu that opens only on demand */
-@media(max-width:950px){
+@media(max-width:900px){
  header{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 5%;min-height:84px}
  header .logo{display:inline-flex;align-items:center;flex:0 0 auto}
  header .logo svg{width:74px;height:72px}
@@ -408,7 +408,6 @@ footer{background:#164C43!important;color:#f6f6f6!important;border-radius:var(--
 <style id="unitails-mobile-header-clean-top">
 /* One edge-to-edge mobile header: flush at top, rounded only at bottom. */
 @media(max-width:800px){
- body{padding-top:104px!important}
  body>header{position:fixed!important;inset:0 0 auto 0!important;top:0!important;left:0!important;right:0!important;width:100%!important;max-width:100%!important;margin:0!important;padding:12px 22px!important;min-height:104px!important;box-sizing:border-box!important;background:#fff!important;border:0!important;border-radius:0 0 28px 28px!important;box-shadow:0 8px 22px rgba(0,0,0,.08)!important;z-index:100!important}
  body>header .brand-logo-layers{width:82px!important;height:72px!important}
 }
@@ -637,7 +636,6 @@ body.unitails-student-view #how .split,body.unitails-owner-view #how .split{grid
 <style id="unitails-mobile-continuous-layout-fix">
 /* Mobile: compact navigation, natural section rhythm, and unobstructed content. */
 @media(max-width:800px){
-  body{padding-top:80px!important}
   body>header{min-height:80px!important;height:auto;padding:6px 18px!important;border-radius:0 0 20px 20px!important;gap:8px!important}
   body>header .brand-logo-layers{width:64px!important;height:56px!important}
   body>header .menu-toggle{width:118px!important;min-width:118px!important;max-width:118px!important;height:42px!important;min-height:42px!important;font-size:14px!important}
@@ -1016,12 +1014,133 @@ html body>header>#primary-nav.is-open .ut-mobile-expanded details a{display:bloc
 .ut-social{margin-top:32px;color:#171717}.ut-social p{font-size:19px;font-weight:500;margin:0 0 16px}.ut-social>div{display:flex;gap:12px;flex-wrap:wrap}.ut-social span{background:#171717;color:white;border-radius:9px;padding:12px 20px;font-weight:700;font-size:15px}.ut-social small{display:block;color:#666;margin-top:12px;font-size:12px}
 
 }
-</style></head>
+</style>
+<style id="ut-welcome-styles">
+#ut-welcome {
+  --pine: #103a33;
+  --mint: #cff7df;
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: clamp(430px, 44vw, 740px);
+  background: var(--pine);
+  color: #fff;
+}
+#ut-welcome picture, #ut-welcome picture::after {
+  position: absolute;
+  inset: 0;
+}
+#ut-welcome picture::after {
+  content: "";
+  background: linear-gradient(90deg, rgba(6,27,23,.75), rgba(6,27,23,.5) 32%, transparent 63%),
+              linear-gradient(0deg, rgba(6,27,23,.35), transparent 47%);
+}
+#ut-welcome img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 88% 5%;
+}
+#ut-welcome .welcome-copy {
+  position: relative;
+  width: min(90%, 1296px);
+  margin: 0 auto;
+  padding: clamp(34px, 4.5vw, 76px) 0;
+}
+#ut-welcome .welcome-location {
+  font-size: clamp(13px, 1.1vw, 16px);
+  line-height: 1.4;
+  font-weight: 600;
+}
+#ut-welcome h1 {
+  margin: 16px 0;
+  font-size: clamp(52px, 5.7vw, 94px);
+  line-height: 1.02;
+  font-weight: 800;
+  color: #fff !important;
+}
+#ut-welcome h1 span { color: var(--mint); }
+#ut-welcome p {
+  margin: 0;
+  max-width: min(42vw, 32em);
+  text-wrap: balance;
+  color: inherit;
+  font-size: clamp(17px, 1.45vw, 22px);
+  line-height: 1.5;
+}
+#ut-welcome .welcome-paths {
+  display: flex;
+  gap: 12px;
+  margin-top: 26px;
+}
+#home #ut-welcome a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px clamp(16px, 1.8vw, 28px);
+  background: var(--mint);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  min-height: 52px;
+  color: var(--pine) !important;
+  -webkit-text-fill-color: currentColor !important;
+  font-size: 16px;
+  line-height: 1.25;
+  text-align: center;
+  font-weight: 700;
+  text-decoration: none !important;
+}
+#home #ut-welcome a[href="#students"] {
+  background: rgba(6,27,23,.45);
+  border-color: #fff;
+  color: white !important;
+}
+#home #ut-welcome a:hover { background: white; color: var(--pine) !important; }
+#home #ut-welcome a:focus-visible { outline-color: white !important; }
+@media (max-width: 900px) {
+  #ut-welcome { min-height: 0; }
+  #ut-welcome picture {
+    position: relative;
+    height: clamp(235px, 66vw, 395px);
+  }
+  #ut-welcome picture::after {
+    background: linear-gradient(0deg, var(--pine), transparent 39%);
+  }
+  #ut-welcome img { object-position: 93% 10%; }
+  #ut-welcome .welcome-copy { margin-top: -22px; padding: 0 0 30px; }
+  #ut-welcome h1 { font-size: clamp(39px, 11vw, 56px); margin: 10px 0; }
+  #ut-welcome p { max-width: 32em; font-size: 16px; }
+  #ut-welcome .welcome-paths { margin-top: 20px; gap: 10px; }
+}
+@media (max-width: 460px) {
+  #ut-welcome .welcome-paths { flex-direction: column; }
+  #home #ut-welcome a { min-height: 48px; }
+}
+</style>
+</head>
 <body>
 <header><a class="logo" href="#home" aria-label="UniTails home"><img class="ut-new-logo" src="89EB16DE-27FC-4933-BC6B-AA492BA47473.png" alt="UniTails — student-powered pet care" width="2048" height="683"></a><nav id="primary-nav" aria-label="Main navigation"><a class="mobile-section-link" href="#home">Home</a><a href="#students">For Students</a><a href="#owners">For Pet Owners</a><a href="#about">How it works</a><a href="#services">Our Services</a><a class="mobile-section-link" href="#trust">Safety and Responsibility</a><a class="mobile-section-link" href="#faq">FAQs</a><a class="mobile-section-link" href="#get-involved">Get Involved</a></nav><a class="ut-mobile-join" href="#get-involved">Join waitlist</a><button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="ut-mobile-panel" aria-expanded="false">Menu ☰</button></header>
 
 <a class="mobile-home-return" href="#home" aria-label="Back to homepage" title="Back to top"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7"/><path d="M6.5 10v9h11v-9"/><path d="M10 19v-5h4v5"/></svg></a>
-<main id="home"><div class="hero ut-reference-hero"><div class="ut-reference-photo"><img src="52A9A52F-BE5E-4D72-B212-22972CF0B828.png" alt="Cat and golden retriever wearing green UniTails hoodies" fetchpriority="high"></div><div class="unitails-hero-copy"><div class="kicker">Coming soon · Fulham &amp; Parsons Green</div><h1 class="unitails-hero-heading">Good people.<br><span class="unitails-happy-pets">Happy pets.</span></h1><p class="unitails-hero-description">Local pet care powered by university students.</p><div class="hero-paths" aria-label="Choose your UniTails journey"><a class="hero-path-primary" href="#ut-pet-selector">Find pet care</a><a class="hero-path-primary ut-no-underline" href="#students">Become a pet carer</a></div></div></div>
+<main id="home">
+<div id="ut-welcome">
+  <picture>
+    <source srcset="fulham-greeting.webp" type="image/webp">
+    <img src="A%20Gentle%20Greeting%20in%20Fulham.png" width="1672" height="941"
+         alt="A student in a green jumper gently greeting a golden retriever on a leafy street in Fulham"
+         fetchpriority="high">
+  </picture>
+  <div class="welcome-copy">
+    <div class="welcome-location">Coming soon · Fulham &amp; Parsons Green</div>
+    <h1>Good people.<br><span>Happy pets.</span></h1>
+    <p>Local pet care powered by university students.</p>
+    <div class="welcome-paths" role="group" aria-label="Choose your UniTails journey">
+      <a href="#ut-pet-selector">Find pet care</a>
+      <a href="#students">Become a pet carer</a>
+    </div>
+  </div>
+</div>
 <section id="ut-early-trust" aria-label="Planned safeguards"><div><strong>Built around trust</strong><small>Planned before launch</small></div><div><span aria-hidden="true">✓</span> Student eligibility</div><div><span aria-hidden="true">✓</span> Identity checks</div><div><span aria-hidden="true">✓</span> Pet welfare</div><button type="button" class="ut-safety-action" onclick="location.hash='trust'">Our safety approach <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></section><section id="ut-pet-selector" class="ut-discovery"><div class="ut-discovery-inner"><div class="kicker">Care for every companion</div><h2>Little paws. Big personalities.</h2><p>Who shares your home with you?</p><div class="ut-pet-options" role="group" aria-label="Select your pets"><button type="button" class="ut-pet-choice" aria-pressed="false"  data-pet="Dogs"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16 8 9l5-3 5 4 5 1v5l-5 2-2 7M8 9 4 12v7"/></svg><span>Dogs</span><span class="ut-pet-check" aria-hidden="true">✓</span></button><button type="button" class="ut-pet-choice" aria-pressed="false"  data-pet="Cats"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 25V9l7 5 8-5v16M9 19h1m8 0h1m-6 3 2 1 2-1"/></svg><span>Cats</span><span class="ut-pet-check" aria-hidden="true">✓</span></button><button type="button" class="ut-pet-choice" aria-pressed="false"  data-pet="Birds"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20c8 1 5-13 14-13l5 4-5 3c0 8-7 11-14 6ZM10 23l-2 4"/></svg><span>Birds</span><span class="ut-pet-check" aria-hidden="true">✓</span></button><button type="button" class="ut-pet-choice" aria-pressed="false"  data-pet="Rabbits"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13C2 1 10 0 14 11 16 0 24 1 19 13c9 8 2 15-5 15S1 21 10 13Z"/></svg><span>Rabbits</span><span class="ut-pet-check" aria-hidden="true">✓</span></button></div><div class="ut-care-fields"><label for="ut-care-service">What care do you need?</label><select id="ut-care-service"><option value="">Choose a service</option><option>Home visits</option><option>Pet sitting</option><option id="ut-dog-walk" hidden disabled>Dog walking</option></select><label for="ut-care-postcode">Your postcode</label><input id="ut-care-postcode" autocomplete="postal-code" placeholder="e.g. SW6 4AB" maxlength="12"><small>Initial launch area: Fulham and Parsons Green. Availability is not checked yet.</small></div><p id="ut-pet-feedback" aria-live="polite">Select one or more pets to get started.</p><button type="button" id="ut-pet-start">Join the pet care waitlist</button><small>Pre-launch preview · No live bookings yet</small></div></section><section id="services" class="ut-strategy"><h2>Care that fits your life.</h2><div class="ut-service-grid"><article><img src="IMG_3292.jpeg" alt="Labrador" loading="lazy"><h3>Dog walking</h3></article><article><img src="IMG_3293.jpeg" alt="Cat" loading="lazy"><h3>Pet sitting</h3></article><article><img src="IMG_3294.jpeg" alt="Parrots" loading="lazy"><h3>Home visits</h3></article></div><a class="ut-strategy-cta" href="#ut-pet-selector">Explore pet care</a></section><section id="about" class="ut-strategy ut-soft"><h2>How it works.</h2><p>Choose your journey.</p><div class="ut-dual-journey"><details class="ut-journey-panel" name="ut-journey"><summary><span class="ut-journey-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m2 9 10-5 10 5-10 5-10-5Z M6 11v6c4 3 8 3 12 0v-6 M22 9v7"/></svg></span><strong>I'm a student</strong><span class="ut-journey-chevron" aria-hidden="true"></span></summary><div class="ut-steps"><div><b>01</b><div><h3>Create your profile</h3><p>Share your experience and availability.</p></div></div><div><b>02</b><div><h3>Complete ID verification</h3><p>Verify your identity before connecting.</p></div></div><div><b>03</b><div><h3>Find your perfect match</h3><p>Find local opportunities around your studies.</p></div></div><div><b>04</b><div><h3>Care, earn &amp; grow</h3><p>Earn money, build your reputation and unlock rewards through excellent pet care.</p></div></div></div></details><details class="ut-journey-panel" name="ut-journey"><summary><span class="ut-journey-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="5" cy="9" rx="2" ry="3"/><ellipse cx="10" cy="5" rx="2" ry="3"/><ellipse cx="15" cy="5" rx="2" ry="3"/><ellipse cx="20" cy="9" rx="2" ry="3"/><path d="M5 18c0-3 4-7 7-7s7 4 7 7c0 4-5 1-7 1s-7 3-7-1Z"/></svg></span><strong>I'm a pet owner</strong><span class="ut-journey-chevron" aria-hidden="true"></span></summary><div class="ut-steps"><div><b>01</b><div><h3>Create your profile</h3><p>Share your pet’s needs and care requirements.</p></div></div><div><b>02</b><div><h3>Complete ID verification</h3><p>Verify your identity before connecting.</p></div></div><div><b>03</b><div><h3>Find your perfect match</h3><p>Connect with a suitable local student.</p></div></div><div><b>04</b><div><h3>Arrange your pet care</h3><p>Agree on the service and schedule.</p></div></div></div></details></div><small>Proposed booking experience · Not available yet</small></section><section class="soft" id="how"><div class="split"><article class="panel ut-student-editorial" id="students"><div class="ut-student-copy"><div class="ut-student-label">For university students</div><h2>Care with compassion.<br>Earn with purpose.</h2><p>Choose work around lectures, assessments and university life. Students aged 18+ with suitable pet-care experience.</p></div><img class="ut-student-photo" src="IMG_3275.jpeg" alt="Student pet care photograph" loading="lazy"><div class="ut-rewards"><h3>Grow with every paw.</h3><p>Build your reputation, unlock achievement badges and develop your pet-care experience.</p><div class="ut-reward-icons"><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 21V10M12 15C3 15 3 5 3 5c9 0 9 10 9 10ZM12 11c0-7 9-8 9-8s0 8-9 8Z"/></svg></i>Rising Star</span><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="m12 2 9 4v6c0 5-5 9-9 10-4-1-9-5-9-10V6Z M8 12l3 3 5-6"/></svg></i>Trusted Carer</span><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8 14-2 8 6-3 6 3-2-8"/></svg></i>Pet Care Pro</span></div><details><summary>Explore your rewards</summary><div class="ut-reward-tiers"><div><strong>Rising Star</strong><small>Start your pet-care journey.</small></div><div><strong>Trusted Carer</strong><small>Build a record of reliable care.</small></div><div><strong>Pet Care Pro</strong><small>Demonstrate consistent service quality.</small></div><small>Proposed achievement levels. Progression depends on care quality, reliability and feedback.</small></div></details></div><details class="ut-innovation"><summary>Try Assessment Mode</summary><p>Explore how future availability controls could fit around your studies.</p><fieldset><legend>Choose your availability</legend><label><input type="radio" name="ut-mode" value="Flexible availability" checked> Flexible availability</label><label><input type="radio" name="ut-mode" value="Assessment mode"> Assessment mode</label><label><input type="radio" name="ut-mode" value="Study break"> Study break</label></fieldset><div class="ut-days" aria-label="Example available days"><label><input type="checkbox" checked value="Mon"><span>Mon</span></label><label><input type="checkbox"  value="Tue"><span>Tue</span></label><label><input type="checkbox" checked value="Wed"><span>Wed</span></label><label><input type="checkbox"  value="Thu"><span>Thu</span></label><label><input type="checkbox" checked value="Fri"><span>Fri</span></label><label><input type="checkbox"  value="Sat"><span>Sat</span></label><label><input type="checkbox" checked value="Sun"><span>Sun</span></label></div><p class="ut-demo-result" aria-live="polite"></p><small>Interactive demo only. Confirmed bookings would still need to be honoured or rearranged responsibly.</small></details><button class="btn-pink" onclick="openForm('student')">Join student waitlist →</button></article><article class="panel ut-student-editorial" id="owners"><div class="ut-student-copy"><div class="ut-student-label">For pet owners</div><h2>More care.<br>More freedom.</h2><p>Find flexible neighbourhood care that fits your routine. Your ideal carer could live just around the corner. Explore student carer profiles, planned suitability checks and customer feedback. Pricing will be announced before launch.</p></div><div class="ut-rewards"><h3>Grow together.</h3><p>Find familiar faces, build trust and enjoy care closer to home.</p><div class="ut-reward-icons"><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M2 21v-3a7 7 0 0 1 14 0v3M19 8v6M16 11h6"/></svg></i>New Member</span><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="m12 2 9 4v6c0 5-5 9-9 10-4-1-9-5-9-10V6Z M8 12l3 3 5-6"/></svg></i>Trusted Owner</span><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8 14-2 8 6-3 6 3-2-8"/></svg></i>Local Champion</span></div><details><summary>Explore your badges</summary><div class="ut-reward-tiers"><div><strong>New Member</strong><small>Discover local carers after registration and verification.</small></div><div><strong>Trusted Owner</strong><small>Build lasting relationships through reliable bookings and mutual feedback.</small></div><div><strong>Local Champion</strong><small>Potential loyalty benefits and priority matching, subject to availability.</small></div><small>Proposed membership benefits, subject to launch terms.</small></div></details></div><details class="ut-innovation"><summary>Explore nearby care</summary><p>Your ideal pet carer could be just around the corner.</p><fieldset><legend>Example search radius</legend><label><input type="radio" name="ut-radius" value="500" checked> 500 m</label><label><input type="radio" name="ut-radius" value="1000"> 1 km</label><label><input type="radio" name="ut-radius" value="2000"> 2 km</label></fieldset><div class="ut-local-map"><svg viewBox="0 0 300 160" role="img" aria-label="Illustrative neighbourhood map"><rect width="300" height="160" rx="12" fill="#e5f3ed"/><path d="M0 40L300 55M0 110L300 95M65 0L90 160M220 0L200 160" stroke="white" stroke-width="12"/><circle id="ut-radius-ring" cx="150" cy="80" r="32" fill="#164c4312" stroke="#164c43" stroke-dasharray="4 4"/><circle cx="150" cy="80" r="9" fill="#b9d735"/><g fill="#164c43" stroke="white" stroke-width="2"><circle cx="130" cy="65" r="7" data-distance="300"/><circle cx="175" cy="100" r="7" data-distance="450"/><circle cx="105" cy="115" r="7" data-distance="800"/><circle cx="225" cy="50" r="7" data-distance="1500"/></g></svg></div><p class="ut-demo-result" aria-live="polite"></p><small>Illustrative matching in Fulham and Parsons Green. No live carers or residential addresses are shown.</small></details><button onclick="openForm('owner')">Join pet owner waitlist →</button></article></div></section><section id="ut-social-impact" aria-labelledby="ut-impact-title"><p class="ut-impact-kicker">Our purpose</p><h2 id="ut-impact-title">Closer care. Greater freedom.</h2><div class="ut-impact-grid"><div><h3>Education comes first.</h3><p>Flexible earning opportunities designed around lectures and assessment periods.</p></div><div><h3>Care closer to home.</h3><p>Connect with local student carers and build familiar, trusted relationships.</p></div><div><h3>Stronger communities.</h3><p>Support students, connect neighbours and put animal wellbeing first.</p></div></div></section><section class="trust" id="trust" aria-labelledby="trust-title"><div class="trust-intro"><div class="kicker">Safety and responsibility</div><h2 id="trust-title">Peace of mind. On both sides.</h2><p>Building a safer community for people and pets.</p></div><div class="trust-list"><div class="trust-item"><span class="trust-icon"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#F0F6EE"/><path d="M11 18 24 11l13 7-13 7-13-7Z" stroke="#164C43" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 22v7c5 4 11 4 16 0v-7M37 18v8" stroke="#164C43" stroke-width="1.8" stroke-linecap="round"/><circle cx="36" cy="34" r="8" fill="#C9E34B"/><path d="m32.5 34 2.4 2.4 4.5-5" stroke="#164C43" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="trust-copy"><h3>Identity verification</h3><p>Planned identity checks for students and pet owners.</p></div></div><div class="trust-item"><span class="trust-icon"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#F0F6EE"/><path d="M24 34c-3-2-10-6-10-12a6 6 0 0 1 10-4 6 6 0 0 1 10 4c0 6-7 10-10 12Z" stroke="#164C43" stroke-width="1.8" stroke-linejoin="round"/><path d="M34 7v8M30 11h8" stroke="#164C43" stroke-width="1.6" stroke-linecap="round"/><circle cx="11" cy="32" r="3.5" fill="#C9E34B"/></svg></span><div class="trust-copy"><h3>Mutual protection</h3><p>Planned insurance coverage for both parties.</p></div></div><div class="trust-item"><span class="trust-icon"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#F0F6EE"/><path d="M24 10c4 4 9 5 12 6v8c0 7-5 12-12 15-7-3-12-8-12-15v-8c3-1 8-2 12-6Z" stroke="#164C43" stroke-width="1.8" stroke-linejoin="round"/><circle cx="24" cy="24" r="7" fill="#C9E34B"/><path d="m20.5 24 2.4 2.5 4.6-5" stroke="#164C43" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="trust-copy"><h3>Animal welfare &amp; protection</h3><p>Responsible care and animal welfare standards.</p></div></div></div></section><section id="carer-preview" class="ut-strategy"><h2>Good people. Great connections.</h2><p>Bringing pet lovers together.</p><div class="ut-service-grid"><article><img src="IMG_3275.jpeg" alt="Student carer"><button type="button" data-audience="carers" aria-pressed="false">Meet student carers →</button></article><article><img src="IMG_3274.jpeg" alt="Pet owner"><button type="button" data-audience="owners" aria-pressed="false">Meet pet owners →</button></article></div><p id="ut-profile-audience" hidden></p><div class="ut-profile-carousel" id="ut-carers" hidden><article class="ut-profile-card"><button type="button" class="ut-profile-open" data-profile="0"><img src="IMG_3295.jpeg" alt="Illustrative profile photograph" loading="lazy"><strong>Alex</strong><span class="ut-sample-badge">Trusted Carer · Sample badge</span><span>Dog walking · Pet sitting</span><span class="ut-profile-link">View profile →</span></button></article><article class="ut-profile-card"><button type="button" class="ut-profile-open" data-profile="1"><img src="IMG_3296.jpeg" alt="Illustrative profile photograph" loading="lazy"><strong>Sam</strong><span class="ut-sample-badge">Rising Star · Sample badge</span><span>Pet sitting · Home visits</span><span class="ut-profile-link">View profile →</span></button></article></div><div class="ut-profile-carousel" id="ut-owners" hidden><article class="ut-profile-card"><button type="button" class="ut-profile-open" data-profile="2"><img src="IMG_3301.jpeg" alt="Illustrative profile photograph" loading="lazy"><strong>Jamie</strong><span>Pet sitting · Home visits</span><span class="ut-profile-link">View profile →</span></button></article><article class="ut-profile-card"><button type="button" class="ut-profile-open" data-profile="3"><img src="IMG_3302.jpeg" alt="Illustrative profile photograph" loading="lazy"><strong>Taylor</strong><span>Flexible pet-care support</span><span class="ut-profile-link">View profile →</span></button></article></div><small>Illustrative sample profiles · Not registered members</small></section><section id="founder-story" aria-labelledby="founder-title">
 <div class="ut-founder-photo"><img src="IMG_8829.jpeg" alt="Nadia's adopted cat from Ukraine" loading="lazy"></div>
 <div class="ut-founder-copy"><p class="ut-founder-kicker">Our founder story</p><h2 id="founder-title">It all started with a paw.</h2>
@@ -1287,7 +1406,7 @@ html body>header:has(#primary-nav.is-open)>.ut-mobile-join{margin:0!important}
 }
 </style><style id="ut-mobile-header-alignment-final">
 @media(max-width:800px){
-html body>header,html body>header:has(#primary-nav.is-open){display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-start!important;column-gap:6px!important;row-gap:0!important;padding:6px 14px!important}
+html body>header,html body>header:has(#primary-nav.is-open){display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;column-gap:6px!important;row-gap:0!important;padding:6px 14px!important}
 html body>header>a.logo{order:0!important;display:flex!important;align-items:center!important;flex:0 0 auto!important;margin:0 auto 0 0!important;padding:0!important;align-self:center!important}
 html body>header>a.logo .brand-logo-layers{width:94px!important;height:76px!important}
 html body>header>a.logo .brand-logo-original{object-fit:contain!important;filter:none!important}
